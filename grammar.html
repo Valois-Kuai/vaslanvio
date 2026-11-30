@@ -139,12 +139,14 @@
             <a href="#" onclick="nowdiv='copula';rediv();">系词与存现</a>
             <a href="#" onclick="nowdiv='logic';rediv();">逻辑词与虚词</a>
             <a href="#" onclick="nowdiv='num';rediv();">数词与量</a>
+            <a href="#" onclick="nowdiv='ti';rediv();">体</a>
             <a href="#" onclick="nowdiv='sentence';rediv();"><b>句子组成与语序</b></a>
             <a href="#" onclick="nowdiv='clause';rediv();">从句</a>
             <a href="#" onclick="nowdiv='question';rediv();">疑问句</a>
             <a href="#" onclick="nowdiv='tense';rediv();">时间的表达</a>
             <a href="#" onclick="nowdiv='cond';rediv();">假设，条件与让步</a>
             <a href="#" onclick="nowdiv='discourse';rediv();">篇章连接与焦点</a>
+            <a href="#" onclick="nowdiv='syntax';rediv();"><b>句法/例句整理</b></a>
             </div>
 
             <div id="grammarbase">
@@ -361,11 +363,11 @@
             </table>
 
             <h3>nus 的用法</h3>
-            <p>nus 用来连接两个短句：如果两个句子的主语相同，同时又可能有点递进关系，就用这个词。</p>
+            <p>nus 用来连接两个短句</p>
             <p>hastion kio vasly no kunua, nus jo vasly lojon maspanon lanvio.<br/>,.<br/>神畏惧人类的团结，于是让人类有了不同的语言。</p>
 
             <h3>被动与话题</h3>
-            <p>jas 是被动指示词，也可用作话题指示词（类似日语的 は）。</p>
+            <p>jas 是被动指示词，在一定条件下也可用作话题指示词（一般在需要使用话题句的情况下，例如比较句）。</p>
             <p>se jas kionua..我受到惊吓。</p>
             <p>losnuavyvas jas kovas kasnua..外交官被士兵伤害。</p>
 
@@ -393,6 +395,24 @@
             <h3>量词制度</h3>
             <p>单位用"kon+属性+vys"构词：kontis(vys) 米，kontaten(vys) 千克，panamaspaskontatenvy 克（千分之一千克）。</p>
             <p>有关时间的常用单位使用“ty”（取“沙漏满了”之意）ty 秒，taty 分，hyty 年，vaty 十年，vasty 百年，huaty 月，hoty 天。</p>
+            </div>
+
+            <div id="ti">
+            <h2>【体】</h2>
+            <p class="word">//这个部分是2026/11/28新加的。</p>
+            <p>人类语的体作为动词补语存在。</p>
+            <p>体在人类语中历史非常悠久，一开始体作为时态的一部分，旧版描述如下：</p>
+            <ul>
+                <li>-jon 完成时（仅在构词时使用）</li>
+                <li>-ju 将来时（仅在构词时使用）</li>
+                <li>-kos 进行时（仅在构词时使用）</li>
+                <li>-kus 过去时（仅在构词时使用）</li>
+            </ul>
+            <p>在后来的设计中，黏着式时态被完全取消了。但是词表已经有大量使用-jon和-ju的单词，例如losjon到，losju去。</p>
+            <p>于是-kos和-kus被完全删去，现存的单词仅有一个与这两个后缀有关：jakus 来自（过去在）</p>
+            <p>而-jon和-ju成为了体补语。</p>
+            <p>一般当需要强调某动作完成或者将要进行时，可以自由在动词后添加-jon作为完成体，或-ju作为将行体。</p>
+            <p>这并不违背易学的原则，而且对各语言母语者应该还是比较公平的。</p>
             </div>
 
             <div id="sentence">
@@ -433,7 +453,7 @@
             <p class="word">nus 承接指示词  ton 尝试  len 制作；建造；做  pa 一个  tistua 塔  nu 从句指示词  konkua 可以  losjon 到  has 天空</p>
 
             <h3>名词性从句</h3>
-            <p>nu 引导的从句可直接作主语或宾语:<br/>kasvas tyjon jen lio pa menvio, nus nan kivas ne len lyvy.<br/>,.<br/>恶人获胜的唯一条件就是好人袖手旁观。</p>
+            <p>nu 引导的从句可直接作主语或宾语:<br/>kasvas tyjon jen lio pa menvio, nu nan kivas ne len lyvy.<br/>,.<br/>恶人获胜的唯一条件就是好人袖手旁观。</p>
             <p class="word">kasvas 坏人  tyjon 胜利  jen 只  lio 存在  pa 一个  menvio 条件  nus 承接指示词  nan 是  kivas 好人  ne 否定  len 制作；建筑；做  lyvy 一切</p>
             <h3>从句的两种形式</h3>
             <p>在不严谨的情况下，可以像汉语一样把从句封装成形容词（关系化）。由于人类语形容词在名词前，因此这种方法可以把从句前置：</p>
@@ -470,7 +490,7 @@
             <h2>【时间的表达】</h2>
             <h3>时态助词</h3>
             <p>mavin 过去，muvin 现在，mivin 未来。放在句首或句末，不改变动词。</p>
-            <p>人类语没有严格的完成时，若一定要表达完成时，可在句末加tyvin 结束。</p>
+            <p>人类语没有完成时，但是有完成体。</p>
 
             <h3>时间副词</h3>
             <table border="1">
@@ -509,7 +529,7 @@
             <tr><td>jajen</td><td>只要</td><td></td></tr>
             <tr><td>jakua</td><td>尽管/即使</td><td>san losju kivos jakua, san ne masliojon.,.即使我们去了水草丰美之地，我们也不会消失。</td></tr>
             <tr><td>jamua</td><td>除了/除非</td><td>ho nin tenon, vavos jamua.,.大自然很美丽，除了森林。</td></tr>
-            <tr><td>maskon(nio)</td><td>无论</td><td>maskon se losjon sua..无论我去哪里。</td></tr>
+            <tr><td>lyvynio</td><td>无论</td><td>se losjon lyvynio sua..无论我去哪里。</td></tr>
             <tr><td>vyjon (so)</td><td>既然（如此）</td><td>vyjon so, se losjon [kelakevo](sion).,[].既然如此，我就去了克拉科夫。</td></tr>
             <tr><td>nis ... nen ...</td><td>虽然……但是……</td><td></td></tr>
             <tr><td>nos ... nas ...</td><td>因为……所以……</td><td></td></tr>
@@ -534,15 +554,515 @@
             <table border="1">
             <tr><th>词</th><th>含义</th><th>例</th></tr>
             <tr><td>jen</td><td>只</td><td>jen lio pa menvio  只有一个条件/前提</td></tr>
-            <tr><td>ly</td><td>都/全部</td><td>san ly la pa hi. . 我们都喝水。</td></tr>
+            <tr><td>ly</td><td>都/全部</td><td>lynon san la hi. . 我们都喝水。</td></tr>
             <tr><td>tusjen</td><td>甚至/连……都</td><td>tusjen si jusjon sa no lenvy. . 连他都知道你的工作。</td></tr>
             <tr><td>masnus</td><td>反而/却</td><td>masnus si lonlion se. . 反而他帮助了我。</td></tr>
-            <tr><td>honon(nio)</td><td>同样的/也</td><td></td></tr>
+            <tr><td>hononnio</td><td>也</td><td></td></tr>
             </table>
             <p>如果可能存在歧义，焦点算子应紧贴被强调的成分并置于其前：se hononnio la pa hi （我也喝水，焦点在"我"）。</p>
             <h3>语气</h3>
             <p>-kua 大概……罢　　-sen 吗/呢　　kennio 一定/必须/显然　　konkuanio 可能/大概　　konkuation 请/劳驾</p>
             <h3>kisa lu lanvio no mekonvy nu vaslanvio.<br/>.<br/>感谢观看人类语语法。</h3>
+            </div>
+
+            <div id="syntax">
+            <p class="word">本来句法是分散在万词表中的，从2026/11/26开始整理和补充未定义的句法，以下是句法和例句的整理结果。</p>
+            <p class="word">//现在是11月27日，虽然还没有开始正式将整理内容写入语法文档，但我还是深刻感受到了句法整理的重要性。例如在人类语中尚且不能说“我梦到了一块土豆”，只能说“在我的梦中，有一块土豆”（ja seno masvos, lio pa tokeva.）而后半句是该说"lio pa tokeva"还是"pa tokeva lio"，或者"su/sion lio pa tokeva"其实也很难以规定。但是几乎在快速语流里没区别（但愿），所以我不打算严格规定句法，只要能够表意就行。当然如果能够用下文的句法说人类语，那么显然歧义完全会更小。</p>
+            <p class="word">//做英文官网的工作量越来越大了（恼）</p>
+            <ol>
+                <li>
+                    <p>SVO语序</p>
+                    <p>sa la pa tokeva.<br/>.<br/>你吃一块土豆。</p>
+                    <p class="word">sa-主语（你） la-谓语（吃） pa tokeva-宾语（一块土豆）</p>
+                </li>
+                <li>
+                    <p>否定</p>
+                    <p>so ne nan pa tokeva.<br/>.<br/>这不是一个土豆。</p>
+                    <p class="word">so-这 ne-否定 nan-后接名词的系词 pa tokeva-一个土豆</p>
+                    <p class="word">推荐把否定词ne放在要否定的部分的前面。不推荐放在后面，很可能会有歧义。</p>
+                </li>
+                <li>
+                    <p>形容词前置</p>
+                    <p>[konsutantin]tion lo pa kionnon kyvi.<br/>[].<br/>君士坦丁先生有一只可爱的老鼠。</p>
+                    <p class="word">[konsutantin]tion-君士坦丁先生/小姐 lo-有 pa-1 kionnon-前置的形容词（可爱的） kyvi-老鼠</p>
+                </li>
+                <li>
+                    <p>副词后置</p>
+                    <p>[tute]tion kinlosjon kosvinnio.<br/>[].<br/>都铎小姐很快地睡着了。</p>
+                    <p class="word">[tute]tion-都铎先生/小姐 kinlosjon-睡觉+完成体补语 kosvinnio-快速地</p>
+                    <p style="opacity:0.6">//下面是一个不符合副词后置规则的句子，但是非常自然。</p>
+                    <p>sano lenve, jansus sonio, nekisvonnio, nin tuskanon.<br/>,,,.<br/>你的手，为何如此，难以置信地滚烫。</p>
+                    <p class="word">sano-你的 lenve-手 jansus-为什么 sonio-像这样地 nekisvonnio-难以置信地 nin-接形容词的系词 tuskanon-滚烫的</p>
+                </li>
+                <li>
+                    <p>在句首/句末修饰整个句子的副词</p>
+                    <p>netusnio, [lankahisuto]tion maskunua.<br/>,[].<br/>兰开斯特小姐轻轻地离开/松手了。</p>
+                    <p class="word">netusnio-轻微地；轻轻地 [lankahisuto]tion-兰开斯特先生/小姐 maskunua-松手；离开</p>
+                </li>
+                <li>
+                    <p>从句后置</p>
+                    <p>jamen nan pa hivos, nu ja kavos.<br/>,.<br/>前面是一片在热带的海洋。</p>
+                    <p class="word">jamen-在前面 nan-后接名词的系词 pa hivos-一片海洋 nu-从句形容词 ja-在 kavos-热带</p>
+                    
+                </li>
+                <li>
+                    <p>关系化从句</p>
+                    <p>jamen nan pa jakavosnon hivos.<br/>.<br/>前面是一片在热带的海洋。</p>
+                    <p class="word">jamen-在前面 nan-后接名词的系词 pa-1 jakavosnon-在热带的（从句关系化） hivos-海洋</p>
+                </li>
+                <li>
+                    <p>前置属格（领属）<span style="opacity:0.6">A no B （A的B）</span></p>
+                    <p>seno losve vekas.<br/>.<br/>我的脚疼。</p>
+                    <p class="word">se-我 no-前置属格（A no B → A的B） losve-脚 vekas-疼痛</p>
+                </li>
+                <li>
+                    <p>后置属格/名词补语<span style="opacity:0.6">A nu B （B的A）</span></p>
+                    <p>tava nu [valua]tion, lo tova (nu) jame.<br/>[],().<br/>瓦卢瓦先生的树，有苹果在上面。</p>
+                    <p class="word">tava-树；乔木 nu-从句指示词（这里用作后置属格） [valua]tion-瓦卢瓦先生/小姐 lo-有 tova-苹果 (nu)-这里的nu省略不会产生歧义，一般推荐进行省略 jame-在上面</p>
+                </li>
+                <li>
+                    <p>物主代词</p>
+                    <p>tustiske nan [hapesupon]tion no.<br/>[].<br/>棉花糖是哈布斯堡先生的。</p>
+                    <p class="word">tustiske-棉花糖 nan-后接名词的系词 [hapesupon]tion no-哈布斯堡先生的</p>
+                    <p class="word">其实这相当于省略了哈布斯堡先生的“棉花糖”。</p>
+                </li>
+                <li>
+                    <p>形容</p>
+                    <p>so nan hivos(non) mekiovy(non) vyly.<br/>()().<br/>这是海洋法系。</p>
+                    <p class="word">so-这 nan-后接名词的系词 hivos(non)-海洋(的) mekiovy(non)-法律(的) vyly-系统；体系</p>
+                    <p class="word">严格起见复合词（海洋+法律+体系）需要把其中前两个词变为形容词。但推荐不变，因为不会产生歧义。</p>
+                </li>
+                <li>
+                    <p>实体系词（后接名词的系词）</p>
+                    <p>tokeva nan lavy.<br/>.<br/>土豆是食物。</p>
+                    <p class="word">tokeva-土豆 nan-后接名词的系词 lavy-食物</p>
+                </li>
+                <li>
+                    <p>属性系词（后接形容词的系词）</p>
+                    <p>tokeva nin kenon.<br/>.<br/>土豆是好吃的。</p>
+                    <p class="word">tokeva-土豆 nin-后接形容词的系词 kenon-好吃的</p>
+                </li>
+                <li>
+                    <p>领有</p>
+                    <p>[lomanove]tion lo pe kionvi.<br/>[].<br/>罗曼诺夫小姐有两只猫。</p>
+                    <p class="word">[lomanove]tion-罗曼诺夫先生/小姐 lo-有（领有） pe kionvi-两只猫</p>
+                </li>
+                <li>
+                    <p>存在</p>
+                    <p>se lio.<br/>.<br/>我在。</p>
+                    <p class="word">se-我 lio-有；存在</p>
+                    <p>su lio pa toten.<br/>.<br/>这里有一个球。</p>
+                    <p class="word">su-这里 lio-有；存在 pa toten-一个球</p>
+                </li>
+                <li>
+                    <p>处所</p>
+                    <p>[vitolija]tion ja mepatua.<br/>[].<br/>维多利亚先生在王宫里。</p>
+                    <p class="word">[vitolija]tion-维多利亚先生/小姐 ja-在 mepatua-宫殿</p>
+                </li>
+                <li>
+                    <p>一般疑问句</p>
+                    <p>[vokujama]tion nan vyjusvas sen.<br/>[].<br/>福山先生是化学家吗？</p>
+                    <p class="word">[vokujama]tion-福山先生/小姐 nan-后接名词的系词 vyjusvas-化学家 sen-表疑问</p>
+                </li>
+                <li>
+                    <p>特殊疑问句</p>
+                    <p>sa losju sua.<br/>.<br/>你去哪里？</p>
+                    <p class="word">sa-你 losju-去 sua-哪里</p>
+                </li>
+                <li>
+                    <p>语气强烈的特殊疑问句</p>
+                    <p>sa nan sy sen.<br/>.<br/>你到底是谁？</p>
+                    <p class="word">sa-你 nan-后接名词的系词 sy-谁 sen-表疑问（与特殊疑问词连用强化语气）</p>
+                </li>
+                <li>
+                    <p>比较</p>
+                    <p>tokeva nin jinkenon.<br/>.<br/>土豆更好吃。</p>
+                    <p class="word">tokeva-土豆 nin-后接形容词的系词 jinkenon-更好吃的</p>
+                    <p>hivos jas, se jinje hevos.<br/>,.<br/>对于海洋，我更喜欢陆地。</p>
+                    <p class="word">hivos-海洋 jas-被动标记（这里用作话题标记） se-我 jinje-更喜欢 hevos-陆地</p>
+                    <p>hua jas, hy nin jintanon.<br/>,.<br/>对于月亮，太阳更大。（太阳比月亮更大）</p>
+                    <p class="word">hua-月亮 jas-被动标记（这里用作话题标记） hy-太阳 nin-后接形容词的系词 jintanon-更大的</p>
+                    <p>[vahas] nin jinta [hinkulan] (non).<br/>[][]().<br/>法兰西比英格兰更大。</p>
+                    <p class="word">[vahas]-法国 nin-后接形容词的系词 jinta-更大 [hinkulan]-英国 non-形容（这里把比较封装成形容词）</p>
+                    <p style="opacity:0.6">//在比较句中经常用jas作为话题标记，这是历史遗留问题。jas一开始就是话题标记，但自从发现一些话题句与被动句相似，而且被动标记缺位后，jas逐渐演化为了被动标记，几乎仅剩下在比较句里承担话题作用</p>
+                </li>
+                <li>
+                    <p>间接宾语</p>
+                    <p>[tanaka]tion lon se pa teva.<br/>[].<br/>田中先生给我一朵花。</p>
+                    <p class="word">[tanaka]tion-田中先生/小姐 lon-给 se-我（间接宾语） pa teva-一朵花</p>
+                </li>
+                <li>
+                    <p>条件</p>
+                    <p>jos kuanon vin losjon, tamepa [konsutantin] maslos tishionnio mivin.<br/>,[].<br/>如果正确的时间到了，君士坦丁皇帝将如闪电般归来。</p>
+                    <p class="word">jos-如果 kuanon-正确的 vin-时间 losjon-到（移动的完成体） tamepa-皇帝 [konsutantin]-君士坦丁 maslos-回归 tishionnio-如闪电般地 mivin-未来</p>
+                </li>
+                <li>
+                    <p>让步</p>
+                    <p>[konsutantinpon] jas masky jakua.<br/>[].<br/>即使君士坦丁堡陷落了。</p>
+                    <p class="word">[konsutantinpon]-君士坦丁堡 jas masky-被占领；陷落 jakua-在...是正确的情况下（即使）</p>
+                    <p class="word">其实也可以说tanvos[konsutantinpon]（君士坦丁堡这座城），[konsutantinpon]sion（君士坦丁堡那里）</p>
+                </li>
+                <li>
+                    <p>排除</p>
+                    <p>se masje vis, tevis jamua.<br/>,.<br/>我厌恶虫子，蚂蚁除外。</p>
+                    <p class="word">se-我 masje-厌恶 vis-虫子 tevis-蚂蚁 jamua-在（我谈论的话题的）外侧</p>
+                </li>
+                <li>
+                    <p>跟随与带领</p>
+                    <p>jamin [hahilan]kovas./[hahilan]kovas jamen.<br/>[]./[].<br/>在爱尔兰军队的带领下。</p>
+                    <p class="word">jamin-在...后面（跟随） [hahilan]kovas-爱尔兰军队 jamen-在前面</p>
+                    <p>jamen [hahilan]kovas./[hahilan]kovas jamin.<br/>[]./[].<br/>带领爱尔兰军队。</p>
+                    <p class="word">jamen-在...前面（带领） [hahilan]kovas-爱尔兰军队 jamin-在后面</p>
+                    <p style="opacity:0.6">//以上句子中jamen和jamin释义略有不同的原因，是因为如果jamen/jamin后面有名词，则视作ja...no men/ja...no min的省略</p>
+                </li>
+                <li>
+                    <p>无论</p>
+                    <p>sa losjon lvyvnio sua.<br/>.<br/>你无论到哪里。</p>
+                    <p class="word">sa-你 losjon-到（移动的完成体） lyvynio-无论 sua-哪里</p>
+                </li>
+                <li>
+                    <p>焦点算子</p>
+                    <p style="opacity:0.6">这部分的内容有专门章节与例句。有关于jen（只）ly（都）tusjen（甚至）masnus（反而）hononnio（也）</p>
+                </li>
+                <li>
+                    <p>都/全部</p>
+                    <p>lynon san la hi.<br/>.<br/>我们都喝水。</p>
+                    <p class="word">lynon-全部的 san-我们 la-吃/喝 hi-水</p>
+                    <p class="word">也可以说san ly la hi.但是这样用了游离的ly，在大部分情况下不会有歧义，但还是推荐用形容词lynon副词lynio表达。</p>
+                    <p>ne lynon san la hi.<br/>.<br/>我们并非都喝水。</p>
+                    <p class="word">ne-否定 lynon-全部的 san-我们 la-吃/喝 hi-水</p>
+                    <p>lynon san ne la hi.</p>
+                </li>
+                <li>
+                    <p>并列</p>
+                    <p>tokeva na kehatio nin kenon.<br/>.<br/>土豆和番茄很好吃。</p>
+                    <p class="word">tokeva-土豆 na-和 kehatio-番茄 nin-后接形容词的系词 kenon-好吃的</p>
+                </li>
+                <li>
+                    <p>承接/句子连接</p>
+                    <p>teva nin likinon, nus tisva nin maskunon.<br/>,.<br/>花朵很香，而且草很软。</p>
+                    <p class="word">teva-花 nin-后接形容词的系词 nus-承接 tisva-草 maskunon-软的</p>
+                </li>
+                <li>
+                    <p>使役</p>
+                    <p>hashi jo teva kannua.<br/>.<br/>雨水让花开放。</p>
+                    <p class="word">hashi-雨 jo-让 teva-花 kannua-开放</p>
+                </li>
+                <li>
+                    <p>使役+否定</p>
+                    <p>[kape]tion ne jo hashe jintenon.<br/>[].<br/>卡佩小姐没有让世界更美好。</p>
+                    <p class="word">[kape]tion-卡佩先生/小姐 ne-否定 jo-让 hashe-世界 jintenon-更美好的</p>
+                    <p class="word">一般来说jo后面需要加宾语与补语，补语一般是动词，这里是一种特殊使用形容词的例子。</p>
+                </li>
+                <li>
+                    <p>使役（补语具有自己的宾语）</p>
+                    <p>[hohensolen]tion jo si lujon pa kyvi.<br/>[].<br/>霍亨索伦先生让他看见了一只老鼠。</p>
+                    <p class="word">[hohensolen]tion-霍亨索伦先生 jo-让 si-第三人称单数 lujon-看见 pa kyvi-一只老鼠</p>
+                </li>
+                <li>
+                    <p>自反</p>
+                    <p>vas, jusju sasu.<br/>,.<br/>人啊，认识你自己。</p>
+                    <p class="word">vas-人（这里起到呼格的作用） jusju-去认识；去学习（学习的将行体） sa-你 su-...自身</p>
+                </li>
+                <li>
+                    <p>被动（不明确标注施事者）<span style="opacity:0.6">A jas B （A被进行B动作）</span></p>
+                    <p>kinmy jas kannua.<br/>.<br/>门被打开了。</p>
+                    <p class="word">kinmy-门 jas-被动标记 kannua-打开</p>
+                </li>
+                <li>
+                    <p>被动（有施事者）<span style="opacity:0.6">A jas B C （A被B进行了C动作）</span></p>
+                    <p>movas jas kovas kasnua.<br/>.<br/>平民被军人进攻。</p>
+                    <p class="word">movas-平民 jas-被动标记 kovas-军人 kasnua-伤害；攻击</p>
+                </li>
+                <li>
+                    <p>被动+否定</p>
+                    <p>[napelehon]tion jas ne jomualos.<br/>[].<br/>拿破仑先生没有被放逐。</p>
+                    <p class="word">[napelehon]tion-拿破仑先生/小姐 jas-被动标记 ne-否定 jomualos-放逐</p>
+                    <p class="word">如果你观看语料，会发现大部分否定被动句把ne放在jas后面，这是jas作为话题标记时的历史遗留问题。其实把ne放在jas前面更通顺。这是自由选择的。</p>
+                </li>
+                <li>
+                    <p>使役+被动</p>
+                    <p>se jas jomualos.<br/>.<br/>我被驱逐。</p>
+                    <p class="word">se-我 jas-被动标记 jomualos-驱逐（词汇拆解为使向外移动）</p>
+                </li>
+                <li>
+                    <p>时态助词的使用</p>
+                    <p>sis lojon lynon hashe mivin.<br/>.<br/>他们将得到整个世界。</p>
+                    <p class="word">sis-第三人称复数 lojon-得到（有的完成体） lynon-全部的 hashe-世界 mivin-时态助词（未来）</p>
+                </li>
+                <li>
+                    <p>或者/异或</p>
+                    <p>pa konua sen, ni pa tusmykas sen.<br/>,.<br/>是一场战争吗？或者一场瘟疫？</p>
+                    <p class="word">pa-一个　konua-战争　sen-疑问　ni-或　pa-一个　tusmykas-瘟疫　sen-疑问</p>
+                </li>
+                
+                <li>
+                    <p>从 / 从…到…（jakus / jakus…tunua）</p>
+                    <p>jakus [julopa] tunua [sonko].<br/>[][]<br/>从欧洲到中国。</p>
+                    <p class="word">jakus-从　[julopa]-欧洲　tunua-到　[sonko]-中国</p>
+                    <p class="word">//jakus...tunua是印欧语系的习惯，而中文母语者可能更习惯jakus...losjon，二者都可以。</p>
+                </li>
+                
+                <li>
+                    <p>用/通过（jale）</p>
+                    <p>jale vevio.<br/>.<br/>用电脑程序。</p>
+                    <p class="word">jale-用　vevio-程序</p>
+                </li>
+                
+                <li>
+                    <p>与…一起（jana/honio）</p>
+                    <p>se na sa kanpenio [loma] honio./se kanpenio [loma] jana sa.<br/>[]./[].<br/>我与你一起复兴罗马。</p>
+                    <p class="word">se-我 sa-你 na-并列 kanpenio-复活；复兴 [loma]-罗马 honio-一起地（副词） jana-伴随；与...一起（状语）</p>
+                </li>
+
+                <li>
+                    <p>*方位介词的省略*</p>
+                    <p>kiskan jama kiskin.<br/>.<br/>天才在笨蛋的左边。</p>
+                    <p class="word">kiskan-天才 jama-在...左边（ja...no ma的省略形式） kiskin-笨蛋</p>
+                    <p style="opacity:0.8">所有的方位介词都可以这么省略，歧义不会产生。当jama后面有名词时，默认是ja...no ma（在...的左边）的省略，当后面没有名词，则就是普通的“在左边”</p>
+                </li>
+                
+                <li>
+                <p>当…时（javin）</p>
+                <p>javin san lumen pa ven, ...<br/>,...<br/>当我们面对一段文字……</p>
+                <p class="word">javin-当…时　san-我们　lumen-面对　pa-一个　ven-文字</p>
+                </li>
+                
+                <li>
+                <p>沿着（jatis）</p>
+                <p>san los jatis tanvio.<br/>.<br/>我们沿着管道走。</p>
+                <p class="word">san-我们　los-走　jatis-沿着　tanvio-管道</p>
+                </li>
+                
+                <li>
+                <p>穿/住/乘/属于（jamy）</p>
+                <p>jamy pa teme.<br/>.<br/>戴着一顶帽子。</p>
+                <p class="word">jamy-穿/戴　pa-一个　teme-帽子</p>
+                </li>
+                
+                <li>
+                    <p>相互介词</p>
+                    <p>jape vasly, pa von liojon.<br/>,.<br/>在人类之间，一个想法产生了。</p>
+                    <p class="word">jape-在...之间 vasly-人类 pa-1 von-想法 liojon-出现</p>
+                </li>
+                
+                <li>
+                    <p>时间上的之前/之后（jama / jami）</p>
+                    <p>jamapa 上一个；jamipa 下一个。</p>
+                    <p>jama tonvin 不久前；jami tonvin 不久后。</p>
+                    <p class="word">这些好像不算句法，但我不想再造这么多句子了。</p>
+                </li>
+                
+                <li>
+                    <p>jatu 刚刚；jatuavin 一开始；jatyvin 终于。</p>
+                    <p class="word">已经有很严谨的jama tonvin表示“刚刚”了，jatu其实是残留的口语。</p>
+                </li>
+                
+                <li>
+                    <p>最多/至少（jametis / jamotis）</p>
+                    <p>se lo pas tokeva ja metis./vys nu se no tokeva, metis nan pas.<br/>./,.<br/>我最多有三个土豆。/我的土豆的数量，上限为三。</p>
+                    <p class="word">se-我 lo-有 pas-3 tokeva-土豆 ja metis-最多 vys-数字 nu-从句指示词（这里作后置属格/补语） metis-上限 nan-后接名词的系词</p>
+                </li>
+                
+                <li>
+                    <p>一边...一边...（javin...na...）</p>
+                    <p>javin la [kohi], na la vahi.<br/>[],.<br/>一边喝咖啡一边喝茶。</p>
+                    <p class="word">javin-当...时　la-吃/喝　[kohi]-咖啡　na-和　la-喝　vahi-茶</p>
+                </li>
+                
+                <li>
+                    <p>一...就...（javin...nus...）</p>
+                    <p>javin la [kohi], nus nana kekutis.<br/>[],.<br/>一喝咖啡就加糖。</p>
+                    <p class="word">javin-当...时 la-吃/喝 [kohi]-咖啡 nus-承接（这里与javin一起表达“一...就...”）nana-加 kekutis-糖</p>
+                </li>
+                
+                <li>
+                    <p>只有...才...（jen...nus...）</p>
+                    <p>jen kivas ne len lyvy, nus kasvas tyjon.<br/>,.<br/>只有好人什么都不做，坏人才会成功。</p>
+                    <p class="word">jen-只 kivas-好人 ne-不 len-做 lyvy-一切 nus-承接（这里与jen一起表达“只有...才...”） kasvas-坏人 tyjon-成功</p>
+                </li>
+                
+                <li>
+                    <p>越来越...（持续地更...）</p>
+                    <p>jinnio losnuanio.<br/>越来越浓/大/程度深。</p>
+                    <p class="word">可能上面这个短语作为口语比较多，可以用来形容一切越来越加深的情况。</p>
+                    <p>kovin jinkononnua losnuanio.<br/>.<br/>冬天越来越冷了。</p>
+                    <p class="word">kovin-冬天 jin...nua losnuanio-字面意思是“持续地更...化” kononnua-寒冷化</p>
+                    <p class="word">//这个句子好像略微抽象了。</p>
+                </li>
+
+                <li>
+                    <p>越...越...（jin...nio）</p>
+                    <p>sa jus jinnio, sa jusjon jintusnonnio.<br/>,.<br/>你越学习，你知道越多。</p>
+                    <p class="word">sa-你 jus-学习 jinnio-更大/深/多地（泛指） jusjon-知道（学习的完成体） jintusnonnio-更多地。</p>
+                </li>
+                
+                <li>
+                    <p>把...投入...（jo...mylosnua...）</p>
+                    <p>jo toku mylosnua muakio.<br/>.<br/>把资金投入殖民。</p>
+                    <p class="word">jo-让　toku-钱　mylosnua-投入　muakio-殖民</p>
+                </li>
+                
+                
+                <li>
+                    <p>能力情态（konkua）</p>
+                    <p>konmi[loma] konkua kanpenio.<br/>[].<br/>东罗马可以复兴。</p>
+                    <p class="word">konmi[loma]-东罗马　konkua-可以；可能　kanpenio-复兴；复活</p>
+                    <p class="word">konkua同时涵盖可以；可能的意思。之前其实是区分konkua/kenkua（客观可能/主观可以）的，但是有点反人类所以统一为konkua了。</p>
+                </li>
+                
+                <li>
+                    <p>想要/需要（lislion / lion）</p>
+                    <p>se lislion lavy.<br/>.<br/>我想要食物。</p>
+                    <p class="word">se-我　lislion-想要　lavy-食物</p>
+                    <p>[julopa] lion jo toku mylosnua muakio.<br/>[].<br/>欧洲需要把资金投入殖民。</p>
+                    <p class="word">[julopa]-欧洲　lion-需要　jo-让　toku-钱　mylosnua-投入　muakio-殖民</p>
+                </li>
+                
+                <li>
+                    <p>应该（konken）</p>
+                    <p>san konken kuslen tisvinnonnio.<br/>.<br/>我们需要等待很长时间。</p>
+                    <p class="word">san-我们　konken-应该　kuslen-等待　tisvinnonnio-长时间地</p>
+                </li>
+                
+                <li>
+                    <p>一些语气词</p>
+                    <p>kennio-显然；当然 konnio-客观上；事实上 konkuanio-大概；可能 konkuanon-真的 konkuanonnio-真地</p>
+                </li>
+                
+                <li>
+                    <p>请（konkuation）</p>
+                    <p>hastion lonlion se konkuation.<br/>.<br/>神啊，请帮助我。</p>
+                    <p class="word">hastion-神　lonlion-帮助　se-我　konkuation-请</p>
+                </li>
+                
+                <li>
+                <p>肯否回答（ki / kua / kys / kas / ne）</p>
+                    <p>ki-好的 kua-对的；是的 kys/kas/ne-不 ne-没有</p>
+                </li>
+                
+                
+                <li>
+                    <p>反问（ne … sen）</p>
+                    <p>si ne lo teme sen.<br/>他没有帽子吗？</p>
+                    <p class="word">si-他　ne-不　lo-有　teme-帽子　sen-疑问</p>
+                </li>
+                        
+                <li>
+                    <p>祈使</p>
+                    <p>lon se pa tokeva, konkuation.<br/>,.<br/>请给我一个土豆</p>
+                    <p class="word">lon-给 se-我 pa tokeva-一个土豆 konkuation-请</p>
+                </li>
+                
+                <li>
+                    <p>禁止</p>
+                    <p>ne jamy teme.<br/>.<br/>不要戴帽子。</p>
+                    <p class="word">ne-不　jamy-戴　teme-帽子</p>
+                </li>
+                
+                <li>
+                    <p>名词性从句</p>
+                    <p>kasvas tyjon jen lio pa menvio, nu (nan) kivas ne len lyvy.<br/>,().<br/>恶人获胜的唯一条件就是好人袖手旁观。</p>
+                    <p class="word">kasvas-坏人　tyjon-胜利　jen-只　lio-存在　pa-一个　menvio-条件　nu-从句指示词　nan-这里严谨情况下最好别省略　kivas-好人　ne-不　len-做　lyvy-一切</p>
+                    <p class="word">//我好像原句写错成nus了，导致只要我和AI对话，永远提醒我“名词性从句用nus而不是nu”。这下终于改过来了</p>
+                </li>
+                
+                <li>
+                    <p>目的（jan）</p>
+                    <p>jan kastanlen pa hivi, san konken kuslen tisvinnonnio.<br/>,.<br/>为了钓上一条鱼，我们需要等待很长时间。</p>
+                    <p class="word">jan-为了　kastanlen-钓　pa-一个　hivi-鱼　san-我们　konken-应该　kuslen-等待　tisvinnonnio-长时间地</p>
+                </li>
+                
+            
+                
+                <li>
+                    <p>直接引用</p>
+                    <p>hastion lan: "lion hion."<br/>:''.''<br/>神说：“要有光。”</p>
+                    <p class="word">hastion-神　lan-说　lion-需要　hion-光</p>
+                </li>
+
+                <li>
+                    <p>间接引用</p>
+                    <p>hastion lan (nu) hion jas lion.<br/>().<br/>神说光是需要的。</p>
+                    <p class="word">hastion-神 lan-说 (nu)-从句指示词（这里省略不产生歧义） hion-光 jas-被动标记 lion-需要</p>
+                </li>
+                
+                <li>
+                    <p>最高级（jua）</p>
+                    <p>vavi nin juakistanon.<br/>.<br/>生命是最重要的。</p>
+                    <p class="word">vavi-生命　nin-是　juakistanon-最重要的</p>
+                </li>
+                
+                
+                <li>
+                    <p>等同比较/比喻</p>
+                    <p>sa no tanve, nio hastevy.<br/>,.<br/>你的头发，像云朵。</p>
+                    <p class="word">sa-你 no-的 tanve-头发 nio-像 hastevy-云朵</p>
+                </li>
+                
+                <li>
+                    <p>容器与度量</p>
+                    <p>se lo pa hi.<br/>.<br/>我有一杯水。</p>
+                    <p class="word">se-我　lo-有　pa-一个　hi-水</p>
+                    <p class="word">//pa-一单位，也可以用hikutua（水壶）hitua（水瓶）之类的 pa hitua non hi。</p>
+                </li>
+                 
+                
+                <li>
+                    <p>否定代词</p>
+                    <p>nelyvy 没有任何（一个）... </p>
+                </li>
+                
+                
+                <li>
+                    <p>关联并列</p>
+                    <p>[haluva] na [vita] nan [hilas] tasven honio.<br/>[][][].<br/>阿尔法和贝塔都是希腊字母。</p>
+                    <p class="word">[haluva]-阿尔法 na-和 [vita]-贝塔 nan-后接名词的系词 [hilas] tasven-希腊字母 honio-一起地</p>
+                </li>
+                
+                <li>
+                    <p>一些奇怪的语序问题（宾语关系化？）</p>
+                    <p>kyvi nu kionvi lujon.<br/>猫看见的老鼠</p>
+                    <p>kyvi nu lujon kionvi.<br/>看见猫的老鼠</p>
+                    <p class="word">kyvi-老鼠　nu-从句指示词　kionvi-猫　lujon-看到（看的完成体）</p>
+                    <p class="word">为了防止歧义，在从句中固定SVO语序还是非常重要的。但是SOV母语者可能会对上面两个句子表示疑惑，这个矛盾普遍存在，因此只能承认SOV母语者的学习成本更高一点。</p>
+                </li>
+
+
+                <li>
+                    <p>日期的表示</p>
+                    <p>hyty papiopiopa huaty py hoty papio.<br/>.<br/>1991年8月19日</p>
+                    <p class="word">hyty-年 papiopiopa-1991 huaty-月 py-8 hoty-日 papio-19</p>
+                    <p style="opacity:0.6">数字在年月日的后面，因为如果在前面的话就是papiopiopa hyty（1991个年），表示一段时间。数字放在后面表示时间点。</p>
+                </li>
+
+                <li>
+                    <p>年龄的表示</p>
+                    <p>se nin pe hyty non.<br/>.<br/>我两岁。</p>
+                    <p class="word">se-我 nin-后接形容词的系词 pe-2 hyty-年 non-形容</p>
+                </li>
+
+                <li>
+                    <p>钟点的表示</p>
+                    <p>muvin nin pas tisty non.<br/>.<br/>现在是三点钟。</p>
+                    <p class="word">muvin-现在 nin-后接形容词的系词 pas-3 tisty-小时 non-形容</p>
+                    <p style="opacity:0.6">年龄和钟点都是用来形容人或时间的属性，因此用属性系词而非实体系词。</p>
+                </li>
+
+                <li>
+                    <p>分数，大数和小数</p>
+                    <p>pajape(non) vas listyjon pataspinnapas toku.<br/>().<br/>二分之一的人选择了1500元。</p>
+                    <p class="word">A-ja-B B分之A vas-人 listyjon-选择（选择的完成体） tas-小数 na-在数字中用作科学计数法 na-A *10^A</p>
+                </li>
+
+                <li>
+                    <p>双重否定</p>
+                    <p>sa ne nin nekiskannon.<br/>.<br/>你不是不聪明的。</p>
+                    <p class="word">双重否定表示肯定。</p>
+                </li>
+                
+
+            </ol>
             </div>
         </div>
     </body>
@@ -583,7 +1103,7 @@
                 div.style.display = "";
             })
         }
-        var structure = ["content","grammarbase","phonology","character","word","pronoun","copula","logic","num","sentence","clause","question","tense","cond","discourse"];
+        var structure = ["content","grammarbase","phonology","character","word","pronoun","copula","logic","num","ti","sentence","clause","question","tense","cond","discourse","syntax"];
 
         var lastdiv = document.createElement("button");
         lastdiv.id = "lastdiv";
