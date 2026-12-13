@@ -1,0 +1,286 @@
+@keyframes tavenkosvion{
+    0% {
+        opacity:0;
+        transform:translateY(-20vh);
+    }
+
+    100%{
+        opacity:1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes kankinkosvion{
+    0%{
+        opacity:0;
+    }
+
+    100%{
+        opacity:1;
+    }
+}
+
+@keyframes ven0kosvion{
+    0%{
+        opacity:0;
+        transform:translateY(-150%); 
+    }
+    100%{
+        opacity:1;
+        transform:translateY(-200%);
+    }
+}
+
+@keyframes huatiomevion1kosvion{
+    0%{
+        opacity:0;
+    }
+    100%{
+        opacity:1;
+    }
+}
+
+html,body{
+    margin:0;
+    height:100%;
+    background-color:rgba(0,0,0,1);
+    overflow-y:auto;
+}
+
+body{
+    font-family:"dyh","vaslanvio";
+    letter-spacing:0.5px;
+    color:rgba(255,255,255,1);
+}
+
+:root{
+    --tenvys: clamp(24px,8vw,8vh);
+}
+
+.taven{
+    position:fixed;
+    z-index:1;
+    left:0%;
+    width:100vw;
+    font-size:var(--tenvys);
+    transform: translateY(-20vh);
+    opacity:0;
+    text-align: center;
+    animation: tavenkosvion 1s ease-in-out forwards;
+    animation-delay:0.5s;
+    margin:0;
+    will-change: transform;
+}
+
+
+
+#taven0{
+    top:calc(1.6*var(--tenvys));
+}
+#taven1{
+    font-size:calc(var(--tenvys) + 16px);
+    top:calc(2.4*var(--tenvys));
+}
+#taven2{
+    top:calc(3.8 * var(--tenvys));
+}
+
+
+
+#huatiomevion{
+    position:fixed;
+    inset:0;
+    background:rgba(255,255,255,1);
+    z-index:257;
+    pointer-events:none;
+}
+#huatiomevion1{
+    position:fixed;
+    opacity:0;
+    inset:0;
+    background:rgba(255,255,255,1);
+    z-index:257;
+    pointer-events:none;
+}
+
+.kankin{
+    white-space: nowrap;
+    position:fixed;
+    opacity:0;
+    z-index:2;
+    left:50%;
+    transform:translateX(-50%);
+    width:calc(5*var(--tenvys));
+    height: calc(1.2*var(--tenvys));
+    color:white;
+    font-size:calc(0.5*var(--tenvys));
+    font-family:"vaslanvio";
+    text-decoration:none;
+    background-color:black;
+    border-width:4px;
+    border-color:white;
+    user-select:none;
+    border-style:solid;
+    animation: kankinkosvion 1s ease-in-out forwards;
+    animation-delay:1s;
+}
+
+.kankin:active{
+    color:rgba(255,255,255,0.5);
+    border-color:rgba(255,255,255,0.5);
+}
+
+#grammar{
+    top:calc(5 * var(--tenvys));
+    font-size:calc(0.4*var(--tenvys));
+}
+
+
+#kankin1{
+    top:calc(6.4 * var(--tenvys));
+
+}
+
+#kankin2{
+    top:calc(7.8 * var(--tenvys));
+}
+#kankin3{
+    position:fixed;
+    transform:translateX(0%);
+    left:0%;
+    bottom:0%;
+    height:calc(2*var(--tenvys));
+    width:calc(4.5*var(--tenvys));
+    border-color:#D9C9A3;
+    white-space:normal;
+    padding:2px;
+
+}
+#kankin3:active{
+    opacity:0.5 !important;
+}
+
+#ven0{
+    position:fixed;
+    opacity:0;
+    color:white;
+    left:0%;
+    transform:translateY(-200%);
+    top:100vh;
+    width:100vw;
+    text-align:center;
+    font-size:calc(0.25*var(--tenvys));
+    animation: ven0kosvion 0.5s ease-in-out forwards;
+    animation-delay:1.5s;
+}
+
+/*Hello*/
+
+#wordonline{
+    position:fixed;
+    border-width:4px;
+    right:0%;
+    bottom:20%;
+    height:calc(2*var(--tenvys));
+    width:calc(4.5*var(--tenvys));
+    border-color:#A7F3D0;
+    white-space:normal;
+    padding:2px;
+    font-size:calc(0.3*var(--tenvys));
+    background:black;
+    border-style:solid;
+    color:white;
+    font-family:"vaslanvio";
+    font-size:calc(0.6*var(--tenvys));
+    opacity:0;
+    animation: kankinkosvion 1s ease-in-out forwards;
+    animation-delay:1s;
+    z-index:1;
+}
+#kankin0{
+    position:fixed;
+    border-width:4px;
+    right:0%;
+    bottom:5%;
+    height:calc(2*var(--tenvys));
+    width:calc(4.5*var(--tenvys));
+    border-color:#a7d7f3;
+    white-space:normal;
+    padding:2px;
+    background:black;
+    border-style:solid;
+    color:white;
+    font-family:"vaslanvio";
+    font-size:calc(0.6*var(--tenvys));
+    opacity:0;
+    animation: kankinkosvion 1s ease-in-out forwards;
+    animation-delay:1s;
+    z-index:1;
+}
+
+#blackdiv{
+    position:fixed;
+    pointer-events:none;
+    height:100%;
+    width:100%;
+    z-index:256;
+    opacity:0;
+    background:black;
+}
+
+@keyframes black{
+    0%{opacity:0;}
+    100%{opacity:1;}
+}
+
+@keyframes babelin{
+    0%{opacity:0}
+    100%{opacity:0.25}
+}
+
+#babel{
+    position:fixed;
+    opacity:0;
+    height:100%;
+    max-height: calc(12*var(--tenvys));
+    animation: babelin 1s ease-in-out forwards;
+    animation-delay:1s;
+    z-index:0;
+    top:50%;
+    left:50%;
+    transform:translateY(-50%) translateX(-50%);
+}
+
+nav{
+    position:fixed;
+    opacity:0;
+}
+
+#puzzle{
+    position:fixed;
+    border-width:4px;
+    left:0%;
+    bottom:25%;
+    height:calc(2*var(--tenvys));
+    width:calc(4.5*var(--tenvys));
+    border-color:#1E6FD9;
+    white-space:normal;
+    padding:2px;
+    background:black;
+    border-style:solid;
+    color:white;
+    font-family:"vaslanvio";
+    font-size:calc(0.4*var(--tenvys));
+    opacity:0;
+    animation: kankinkosvion 1s ease-in-out forwards;
+    animation-delay:1s;
+    z-index:1;
+}
+
+button:active{
+    opacity:0.5 !important;
+}
+
+#kankin0{
+    opacity:0 !important;
+}

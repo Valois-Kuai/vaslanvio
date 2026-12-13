@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Lesson 3: Coffee or tea</title>
+        <meta charset="utf-8"/>
+        <link rel="stylesheet" type="text/css" href="./CSS/corfont.css"/>
+        <link rel="stylesheet" type="text/css" href="./CSS/cor0.css"/>
+    </head>
+    <body>
+        <div id="nt" data-nt="2"></div> <!--change this number-->
+        <div id="textzone">
+            <h1>Coffee or tea</h1>
+            <p>Today we are going to learn the words about logic in Vaslanvio; these words are generally in the n row.</p>
+            <p>We still assume that everyone has "vaslanvio.xlsx"; if not, it can be downloaded from "Downloads" on the home page.</p>
+            <p>Actually, even a non-latest .xlsx file will do, because apart from newly added words and example sentences, the content of this file hardly changes.</p>
+            <p>So according to the .xlsx, Vaslanvio has the following logic words:</p>
+            <p><span>&#xe048;</span>and (na), <span>&#xe049;</span>or (ni), <span>&#xe04a;</span>clause marker (nu), <span>&#xe04b;</span>not (ne), <span>&#xe04c;</span>subordinate (no)<br/>
+            <span>&#xe054;</span>describe (non), <span>&#xe04f;</span>continuation (nus)</p>
+            <p>As for words like "because", "so", "although" and "but", there is not much need to list them again.</p>
+            <p>Speaking of <span>&#xe049;</span> (this word/character): anyone who has studied digital electronics will have noticed — isn't this an OR gate?</p>
+            <p>But this <span>&#xe049;</span> is slightly different from the OR gate in digital electronics.</p>
+            <p>Given "A OR-gate B", A and B both being "true" (both existing) is also one state of "A OR-gate B".</p>
+            <p>(Sorry if the previous sentence wasn't very intuitive. What I mean is: if I eat potatoes and tomatoes at the same time, I can also say: I eat potatoes "OR-gate" tomatoes.)</p>
+            <p>But <span>&#xe049;</span> here is only the "or" of ordinary speech. (The "exclusive or" of digital electronics.)</p>
+            <p>Because if A and B are both true, just use <span>&#xe048;</span>.</p>
+            <p>Speaking of the clause marker <span>&#xe04a;</span>, I need to mention one thing.</p>
+            <p>In Vaslanvio, clauses come after the word they modify, adverbs also come after, but adjectives generally come before.</p>
+            <p>It looks a lot like English grammar, but it really is the best choice for an international auxiliary language.</p>
+            <p>After all, one can't give up the optimal solution just to be different.</p>
+            <p>Among the logic words above, the one that may still be puzzling is <span>&#xe04f;</span> (the continuation word).</p>
+            <p>It is used to connect two short sentences: that is, if two sentences have the same subject and may also have a slightly progressive relation, this word is used.</p>
+            <p>For example: "God feared humanity's unity, <span>&#xe04f;</span> gave humanity different languages."</p>
+            <p>It is equivalent to and in English, et in French, and て(?) in Japanese.</p>
+            <p>That covers the logic words.</p>
+            <p>However, when you read material about Vaslanvio, do you always see square brackets "[]" or "'" in the Latin transcription?</p>
+            <p>Characters enclosed in square brackets or marked with a single quote are phonetic only.</p>
+            <p>Like coffee <span>[&#xe077;&#xe021;]</span>, read as "kohi".</p>
+            <p><span>&#xe077;</span> means cold, and <span>&#xe021;</span> means water.</p>
+            <p>But <span>[&#xe077;&#xe021;]</span> is not cold water, nor a word literally meaning cold water: because it is enclosed in square brackets, it is phonetic only.</p>
+            <p>So how do we express "cold water"?</p>
+            <p>That is when we use the logic word "describe", <span>&#xe054;</span>.</p>
+            <p><span>&#xe054;</span> can turn words into adjectives; it is actually similar to the particle "de" in Chinese, but Chinese "de" serves both the "possessive" and the "descriptive" function, while in Vaslanvio these two functions are split apart.</p>
+            <p>That is all of lesson 3. Thanks for watching.</p>
+        </div>
+        <div id="examzone">
+            <p id="tn">0/0</p>
+            <input id="check" type="button" value="Check"/>
+            <div id="giveanswer"></div>
+            <div class="t" id="at0">
+                <img alt="Error: the image failed to load" src="../picture/c20.webp"/>
+                <p class="te">Coffee<br/><span style="font-size:20px;opacity:0.5">(these nice illustrations come from irasutoya)</span></p>
+                <input class="choose" type="button" id="t0c0" value="&#xe020;&#xe021;"/>
+                <input class="choose" type="button" id="t0c1" value="[&#xe020;&#xe021;]"/>
+                <input class="choose" type="button" id="t0c2" value="&#xe077;&#xe021;"/>
+                <input class="choose" type="button" id="t0c3" value="[&#xe077;&#xe021;]"/>
+                <div id="t0a" data-answer="[3]"></div>
+            </div>
+            <div class="t" id="at1">
+                <img alt="Error: the image failed to load" src="../picture/c21.webp"/>
+                <p class="te">Tea<br/><span style="font-size:20px;opacity:0.5">(if you have never seen this word, please look it up in "vaslanvio.xlsx")</span></p>
+                <input class="choose" type="button" id="t1c0" value="[&#xe024;&#xe000;]"/>
+                <input class="choose" type="button" id="t1c1" value="[&#xe001;]"/>
+                <input class="choose" type="button" id="t1c2" value="&#xe011;&#xe021;"/>
+                <input class="choose" type="button" id="t1c3" value="&#xe020;&#xe021;"/>
+                <div id="t1a" data-answer="[2]"></div>
+            </div>
+            <div class="t" id="at2">
+                <img alt="Error: the image failed to load" src="../picture/c22.webp"/>
+                <p class="te"><span>&#xe064;&#xe02c;[&#xe077;&#xe021;]</span></p>
+                <input class="choose" type="button" id="t2c0" value="use"/>
+                <input class="choose" type="button" id="t2c1" value="I"/>
+                <input class="choose" type="button" id="t2c2" value="you"/>
+                <input class="choose" type="button" id="t2c3" value="alcohol"/>
+                <input class="choose" type="button" id="t2c4" value="coffee"/>
+                <input class="choose" type="button" id="t2c5" value="drink"/>
+                <div id="t2a" data-answer="[1,5,4]"></div>
+            </div>
+            <div class="t" id="at3">
+                <img alt="Error: the image failed to load" src="../picture/c23.webp"/>
+                <p class="te">I don't eat cactus</p>
+                <input class="choose" type="button" id="t3c0" value="&#xe064;"/>
+                <input class="choose" type="button" id="t3c1" value="&#xe062;"/>
+                <input class="choose" type="button" id="t3c2" value="&#xe035;"/>
+                <input class="choose" type="button" id="t3c3" value="&#xe02c;"/>
+                <input class="choose" type="button" id="t3c4" value="&#xe011;"/>
+                <input class="choose" type="button" id="t3c5" value="&#xe001;"/>
+                <input class="choose" type="button" id="t3c6" value="&#xe076;"/>
+                <input class="choose" type="button" id="t3c7" value="&#xe04b;"/>
+                <div id="t3a" data-answer="[0,7,3,5,4]"></div>
+            </div>
+        </div>
+        <div id="whitemask0"></div>
+        <div id="whitemask1"></div>
+    </body>
+    <script src="./JS/cor0.js"></script>
+</html>

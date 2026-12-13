@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <!--I originally wanted to link external CSS and JS files, but since this page is fairly simple, I just wrote everything inline-->
+        <title>Vaslanvio grammar</title>
+        <meta charset="utf-8">
+        <link rel="icon" href="./favicon.ico" sizes="any"/>
+        <link rel="stylesheet" type="text/CSS" href="./CSS/font.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1"/>
+        <style>
+            html,body{
+                margin:0;
+                height:100%;
+                background-color:#2B2B2B;
+                
+            }
+
+            body{
+                font-family:"vaslanvio",Arial,sans-serif;
+                letter-spacing:0.2px;
+                color:#2B2B2B;
+            }
+
+            :root{
+                --tenvys: clamp(24px,4vh,8vw);
+            }
+            #repage,#lastdiv,#nextdiv,#contentdiv{
+                background:#1E6FD9;
+                font-size:calc(0.8*var(--tenvys));
+                border:2px solid #1E6FD9;
+                box-shadow:inset 0 0 0 1px white;
+                color:white;
+                position:fixed;
+                z-index:2;
+            }
+            #repage{
+                left:2%;
+                top:2%;
+            }
+            #lastdiv{
+                bottom:1%;
+                left:50%;
+                transform:translateX(-170%);
+            }
+            #nextdiv{
+                bottom:1%;
+                left:50%;
+                transform:translateX(-50%);
+            }
+            #contentdiv{
+                bottom:1%;
+                left:50%;
+                transform:translateX(100%);
+            }
+            
+            #blackdiv{
+                position:absolute;
+                pointer-events:none;
+                height:100%;
+                width:100%;
+                z-index:256;
+                opacity:0;
+                background:black;
+            }
+            #whitediv{
+                position:absolute;
+                pointer-events:none;
+                height:100%;
+                width:100%;
+                z-index:256;
+                opacity:0;
+                background:white;
+            }
+            
+            @keyframes white{
+                0%{opacity:0;}
+                100%{opacity:1;}
+            }
+            
+            @keyframes blackin{
+                0%{opacity:1;}
+                100%{opacity:0;}
+            }
+            #textdiv{
+                width:93%;
+                overflow-y:auto;
+                position:fixed;
+                z-index:1;
+                top:10%;
+                font-size:calc(0.6*var(--tenvys));
+                background-color:#FAF9F6;
+                padding-left:3%;
+                padding-right: 4%;
+                padding-bottom: 10%;
+                bottom:0;
+            }
+            h1{
+                text-align:center;
+                color:#FAF9F6;
+                position:fixed;
+                z-index:1;
+                width:100%;
+            }
+            table{
+                border: black solid 2px;
+                border-collapse: collapse;
+            }
+            img{
+                width:80%;
+                position:relative;
+                left:10%;
+            }
+            a{
+                display:block;
+                margin:10px;
+            }
+            button:active{
+                opacity:0.5;
+            }
+            .word{
+                opacity:0.6;
+                font-size:calc(0.4*var(--tenvys));
+                border-left: rgba(0,0,0,0.6) solid 2px;
+                padding-left: 12px;
+            }
+        </style>
+    </head>
+    <body>
+        <h1 id="title">Vaslanvio grammar</h1>
+        <div id="textdiv">
+            
+            <div id="content">
+            <h2>[Contents]</h2>
+            <a href="#" onclick="nowdiv='grammarbase';rediv();">Grammar basics</a>
+            <a href="#" onclick="nowdiv='phonology';rediv();"><b>Phonology</b></a>
+            <a href="#" onclick="nowdiv='character';rediv();">The writing system</a>
+            <a href="#" onclick="nowdiv='word';rediv();"><b>Vocabulary</b></a>
+            <a href="#" onclick="nowdiv='pronoun';rediv();">Pronouns and determiners</a>
+            <a href="#" onclick="nowdiv='copula';rediv();">Copulas and existence</a>
+            <a href="#" onclick="nowdiv='logic';rediv();">Logic words and function words</a>
+            <a href="#" onclick="nowdiv='num';rediv();">Numerals and quantity</a>
+            <a href="#" onclick="nowdiv='ti';rediv();">Aspect</a>
+            <a href="#" onclick="nowdiv='sentence';rediv();"><b>Sentence structure and word order</b></a>
+            <a href="#" onclick="nowdiv='clause';rediv();">Clauses</a>
+            <a href="#" onclick="nowdiv='question';rediv();">Questions</a>
+            <a href="#" onclick="nowdiv='tense';rediv();">Expressing time</a>
+            <a href="#" onclick="nowdiv='cond';rediv();">Hypotheticals, conditions and concessions</a>
+            <a href="#" onclick="nowdiv='discourse';rediv();">Discourse connection and focus</a>
+            <a href="#" onclick="nowdiv='syntax';rediv();"><b>Syntax / example collection</b></a>
+            </div>
+
+            <div id="grammarbase">
+            <h2>[Grammar basics]</h2>
+            <p>1. Vaslanvio word order is <strong>subject-verb-object (SVO)</strong>, and it never changes, in any situation (including wh-questions).</p>
+            <p>2. Adjectives come before the word they modify; clauses come after it.</p>
+            <p>3. Adverbs come after the word they modify, or at the beginning or end of the sentence.</p>
+            <p>4. Vaslanvio is an <strong>analytic language</strong> (also called a "somewhat agglutinative analytic language"); there is no morphological change of words, but there are some roots and aspectual forms close to agglutination.</p>
+            <p>5. Tense is shown by adding the tense particle  (past),  (future) or  (present) at the beginning or end of the sentence.</p>
+            <p>6. Vaslanvio does not distinguish gender, number or case; the quantity of a noun can be shown with  (one),  (some),  (many),  (all), and so on.</p>
+            <p>7. Vaslanvio distinguishes two copulas:  is followed by a noun,  by an adjective, which greatly reduces ambiguity.</p>
+            <p>8. Grammar exists to remove ambiguity, not to be a rigid template; if no ambiguity arises, grammar can be a little loose.</p>
+            <p>9. In two-syllable and multi-syllable words, the stress is best placed on the first syllable, which greatly reduces ambiguity.</p>
+            </div>
+
+            <div id="phonology">
+            <h2>[Phonology]</h2>
+            <h3>Consonants</h3>
+            <table border="1">
+            <tr><th>Letter</th><th>Value</th><th>Description</th></tr>
+            <tr><td>m</td><td>/m/</td><td>bilabial nasal</td></tr>
+            <tr><td>n</td><td>/n/</td><td>alveolar nasal</td></tr>
+            <tr><td>p</td><td>/pʰ, p, b/</td><td>free variants (aspirated/unaspirated/voiced)</td></tr>
+            <tr><td>t</td><td>/tʰ, t, d/</td><td>free variants</td></tr>
+            <tr><td>k</td><td>/kʰ, k, g/</td><td>free variants</td></tr>
+            <tr><td>v</td><td>/f ~ v,w,ʋ/</td><td>labiodental fricative, voicing free</td></tr>
+            <tr><td>s</td><td>/s ~ z/</td><td>alveolar fricative, voicing free</td></tr>
+            <tr><td>h</td><td>/h, x, ʁ/</td><td>all three are allowed</td></tr>
+            <tr><td>l</td><td>/l, ɾ/</td><td>lateral or tap</td></tr>
+            <tr><td>j</td><td>/j/</td><td>palatal approximant</td></tr>
+            </table>
+            <p>Vaslanvio has <b>no consonant clusters</b>, and <b>no /ʃ/ or /tʃ/</b> or any consonants produced by palatalization. This is a design trade-off made to reduce the burden on listening; the price is that ki and si sound a little harsh.</p>
+            
+            <h3>Vowels</h3>
+            <table border="1">
+            <tr><th>Letter</th><th>Value</th><th>Description</th></tr>
+            <tr><td>a</td><td>/a/</td><td>open front unrounded</td></tr>
+            <tr><td>i</td><td>/i/</td><td>close front unrounded</td></tr>
+            <tr><td>u</td><td>/u, ɯ/</td><td>close back rounded</td></tr>
+            <tr><td>e</td><td>/e/</td><td>close-mid front unrounded, like ei in Chinese pinyin</td></tr>
+            <tr><td>o</td><td>/o ~ ɔ/</td><td>close-mid back rounded</td></tr>
+            <tr><td>y</td><td>/y, ju, jɯ/</td><td>close front rounded, like ü in Chinese pinyin. If you cannot produce it, /ju/ may be used instead</td></tr>
+            </table>
+            
+            <h3>Vowel combinations</h3>
+            <table border="1">
+            <tr><th>Combination</th><th>Value</th><th>Description</th></tr>
+            <tr><td>an</td><td>/ɑ̃, ɑŋ/</td><td>nasalized a, close to ang in Chinese pinyin</td></tr>
+            <tr><td>in</td><td>/ĩ, in, iŋ/</td><td></td></tr>
+            <tr><td>en</td><td>/en, ən/</td><td></td></tr>
+            <tr><td>on</td><td>/ɔ̃, on ~ ɔn/</td><td></td></tr>
+            <tr><td>ua</td><td>/wa/</td><td></td></tr>
+            <tr><td>io</td><td>/jo ~ jɔ/</td><td></td></tr>
+            <tr><td>ion</td><td>/jon ~ jɔn/</td><td></td></tr>
+            <tr><td>ys</td><td>/ys ~ yz, jus ~ juz/</td><td></td></tr>
+            <tr><td>as / is / us / os</td><td>/as~az/ etc.</td><td></td></tr>
+            </table>
+            <p>Special readings: ju = /y, ju, jɯ/; jus = /ys, jus, jɯs/; jen = /jɛn, jen, jən/.</p>
+            
+            <h3>Syllable structure</h3>
+            <p>The syllable structure is <b>consonant + vowel + (coda)</b>, where the coda can only be n or s.</p>
+            <p>s is lengthened before s and j (historically the pronunciation of s was changed, later replaced by lengthening), to distinguish similar combinations such as tasju and tasy.</p>
+            </div>
+
+            <div id="character">
+            <h2>[The writing system]</h2>
+            <h3>The Vaslanvio character table</h3>
+            <img alt="Unable to load the image" src="./picture/vaslanvio-character-table.webp"/>
+            <p>Vaslanvio has 145 ideograms and corresponding syllables. To make them easier to remember and more attractive and simple, some characters are fairly abstract, which may reduce their pictographic transparency.</p>
+            <p>If you cannot use the ideograms, Latinized Vaslanvio is also workable.</p>
+            <h3>The rationale of the glyphs</h3>
+            <p>The construction of the glyphs has a clear pictographic or borrowing rationale; see "How Vaslanvio Characters Are Built". For example:</p>
+            <ul>
+            <li>The t row is characterized by "a curve opening to the right on the right side of a pictograph".</li>
+            <li>The v and h rows are mostly pictographs (ha fire, hi water, hen mountain).</li>
+            <li>The l row is "overall a large curve opening downward", representing an individual, with different parts added to form different actions.</li>
+            <li>The m row is "defined by the position of 'I' relative to the coordinate axes": ma is "I" to the left of the y-axis, mi right, me above, mo below.</li>
+            <li>The n row uses standard logic gate shapes: na is an AND gate, ni an OR gate, ne a NOT gate.</li>
+            <li>The s row uses simple geometric shapes: sa triangle, si square, se circle.</li>
+            <li>The k row "borrows foreign letters": ka from f, ki from ε, ku from D, ko from Japanese さ.</li>
+            </ul>
+            </div>
+
+            <div id="word">
+            <h2>[Vocabulary]</h2>
+            <h3>Nouns</h3>
+            <p>Nouns mostly have a "modifier + head" structure. tokeva (potato) = to (round) + ke (delicious) + va (plant) = a round, delicious plant.</p>
+            <p>If the modifier is distinctive enough, the <b>head can be omitted</b>. tislive (elephant) literally means "long nose", and its full form tislivevi is also valid. In the vocabulary, parentheses mark omissible parts: tislive(vi) means tislive and tislivevi are synonymous.</p>
+            <p>Common words are kept <b>within three syllables</b> as far as possible when created, to keep them recognizable in a sentence.</p>
+            
+            <h3>Adjectives</h3>
+            <p>Most adjectives are formed from a noun or character plus the suffix non; non is like the particle "de" at the end of a Chinese adjective. honon (same) = ho (nature) + non.</p>
+            <p><b>Note</b>: honon uses the extended meaning of ho, "same"; such extended meanings make words harder to remember, so when creating words, <b>do not add extended meanings unless necessary</b>.</p>
+            <h3>Verbs</h3>
+            <p>Most verbs are also modifier-head structures. halos (tremble) = ha (fire) + los (move); more precisely, haniolos, i.e. "move like fire".</p>
+            <p>A large number of verbs are formed from an adjective, noun or character plus nua (change): tanua (increase) = ta (big) + nua, literally "become big".</p>
+            <p>A small number of verbs are verb-object structures: vome (joy) = vo (emotion) + me (up), literally "emotion goes up".</p>
+            
+            <h3>Adverbs</h3>
+            <p>Adverbs are fairly free to form, but also more prone to ambiguity, so when creating them, consider carefully whether they will cause ambiguity. A safer type is adverbs ending in nio (like), meaning "in the manner of ...": tishionnio (like lightning) = tis (long) + hion (light) + nio.</p>
+            <h3>Phonetic words</h3>
+            <p>Words enclosed in square brackets or single quotes are phonetic only, not semantic. They are used for loanwords, personal names, place names, onomatopoeia and interjections.</p>
+            <p>[kohi] coffee, [pekin] Beijing, [nihon] Japan, [mama] mom, [ha] ah/ha?</p>
+            <p>[valua]tion Mr./Ms. Valois (tion is an honorific used after personal names; for place names use tion/sion/nothing)</p>
+            <h3>Common derivational suffixes</h3>
+            <table border="1">
+            <tr><th>Suffix</th><th>Meaning</th><th>Example</th></tr>
+            <tr><td>-non</td><td>adjectival (of)</td><td>kistanon important</td></tr>
+            <tr><td>-nua</td><td>verbal (-ize)</td><td>tanua increase</td></tr>
+            <tr><td>-nio</td><td>adverbial (in the manner of ...)</td><td>tishionnio like lightning</td></tr>
+            <tr><td>-vio</td><td>tool, instrument</td><td>hivio washing machine</td></tr>
+            <tr><td>-vos</td><td>place, area</td><td>jusvos school</td></tr>
+            <tr><td>-vas</td><td>person, agent</td><td>kinuavas doctor</td></tr>
+            <tr><td>-ve</td><td>organ, internal tool</td><td>luve eye</td></tr>
+            <tr><td>-vi</td><td>animal (category)</td><td>kavi dog/wolf/canine</td></tr>
+            <tr><td>-va</td><td>plant (category)</td><td>tava tree</td></tr>
+            <tr><td>-vy</td><td>substance, abstract noun</td><td>jusjonvy knowledge</td></tr>
+            <tr><td>-tua</td><td>container</td><td>hikutua kettle</td></tr>
+            <tr><td>-su</td><td>oneself, itself</td><td>sesu myself</td></tr>
+            <tr><td>-kua</td><td>probably ... I suppose</td><td></td></tr>
+            <tr><td>-sen</td><td>question</td><td></td></tr>
+            <tr><td>-ja-</td><td>... of ... (fraction)</td><td>pajape one half</td></tr>
+            <tr><td>-jus</td><td>field of study</td><td>hasjus theology</td></tr>
+            <tr><td>konkua...non</td><td>-able</td><td>konkua hanua non combustible</td></tr>
+            <tr><td>maslis...non</td><td>easily ...-able</td><td>maslis hanua non flammable</td></tr>
+            <tr><td>ne...non</td><td>not ...-able</td><td>ne hanua non incombustible</td></tr>
+            <tr><td>-no</td><td>belonging to ...</td><td>sano your</td></tr>
+            <tr><td><b>-jon</b></td><td>perfective aspect</td><td>This is optional, as in lu see and lujon have seen</td></tr>
+            </table>
+            
+            <h3>Forming numerals</h3>
+            <p>Ordinals use the prefix vys-: vyspa first, vyspape twelfth.</p>
+            <p>The comparative uses the prefix jin-, the superlative the prefix jua-, added before the adjective: jintanon bigger, juatanon biggest.</p>
+            <p>tokeva nin jinta vatiotova.. A potato is bigger than a watermelon.</p>
+            <p>Fractions use the infix -ja-: pajape one half, pejapin two fifths.</p>
+            
+            <h3>Chemical elements</h3>
+            <p>Chemical elements are formed with "property/Greek etymology + vy". If the property is uncommon, the etymology is a person's or god's name, or the word exceeds four syllables, the element's atomic number is used instead.</p>
+
+            
+            </div>
+            <div id="pronoun">
+            <h2>[Pronouns and determiners]</h2>
+            <h3>Personal pronouns</h3>
+            <table border="1">
+            <tr><th>Singular</th><th>Plural</th></tr>
+            <tr><td>se I</td><td>san we</td></tr>
+            <tr><td>sa you</td><td>sas you (plural)</td></tr>
+            <tr><td>si he/she/it</td><td>sis they</td></tr>
+            </table>
+            <p>The third person does not distinguish gender.</p>
+
+            <h3>Demonstratives</h3>
+            <table border="1">
+            <tr><th></th><th>this</th><th>that</th><th>here</th><th>there</th></tr>
+            <tr><td>Singular</td><td>so</td><td>sos</td><td>su</td><td>sion</td></tr>
+            <tr><td>Plural</td><td>sin</td><td>son</td><td>—</td><td>—</td></tr>
+            </table>
+
+            <p><b>Note that so can also mean "here; these", and sos can also mean "there; those"; there is no requirement to use sin/son/su/sion to distinguish the number and nature of the following noun. (Distinguishing them is not recommended either.)</b></p>
+
+            <h3>Question words</h3>
+            <p>The wh-words are: sus what, sy who, sua where, sys when, sio how, jansus why, suspa which.</p>
+            <p>The word order of wh-questions is the same as that of declarative sentences (SVO unchanged), and it is best not to add -sen at the end; adding sen to a wh-question expresses a strong interrogative tone. Vaslanvio has no question mark; the question is carried by the character sen.</p>
+
+            <h3>Indefinite pronouns</h3>
+            <table border="1">
+            <tr><td>lynon all</td><td>luanon some</td><td>lysnon other</td></tr>
+            </table>
+            <h3>Numerical pronouns</h3>
+            <p>Concrete numerical pronouns are expressed by the numbers themselves, e.g. pa one, pe two, pas three, pape twelve (note that a single quote is added between two adjacent digits: ')</p>
+            <p>Abstract numerical pronouns are expressed by adjectives, e.g. tusnon many, luanon some, lynon all, lysnon other, lys(pa)non another, muluanon enough</p>
+            </div>
+
+            <div id="copula">
+            <h2>[Copulas and existence]</h2>
+            <h3>The two copulas</h3>
+            <table border="1">
+            <tr><th>Copula</th><th>Followed by</th><th>Example</th></tr>
+            <tr><td>nan</td><td>noun</td><td>so nan pa luave.. This is a department.</td></tr>
+            <tr><td>nin</td><td>adjective</td><td>hon nin kunon.. Stone is hard.</td></tr>
+            </table>
+            <p>The two copulas help distinguish word classes; they are similar to Spanish ser/estar, but in Vaslanvio they do not carry tense or aspect.</p>
+
+            <h3>Distinguishing possession, existence, location and judgement</h3>
+            <table border="1">
+            <tr><th>Type</th><th>Construction</th><th>Example</th></tr>
+            <tr><td>Possession</td><td>lo (have)</td><td>se lo pa hi.. I have a glass of water.</td></tr>
+            <tr><td>Existence</td><td>lio (exist)</td><td>jame vyvio lio pa tokeva.. There is a potato on the table.</td></tr>
+            <tr><td>Location</td><td>ja (at)</td><td>san ja [tokio].[]. We are in Tokyo.</td></tr>
+            <tr><td>Judgement</td><td>nan/nin</td><td>so nan pa kyvi.. This is a mouse.</td></tr>
+            </table>
+
+            </div>
+
+            <div id="logic">
+            <h2>[Logic words and function words]</h2>
+            <h3>The logic words of the n row</h3>
+            <table border="1">
+            <tr><th>Character</th><th>Meaning</th><th>Description</th></tr>
+            <tr><td>na</td><td>and</td><td>a standard AND gate</td></tr>
+            <tr><td>ni</td><td>or</td><td>OR gate. Note that this is the "or" of ordinary speech (exclusive or): if A and B are both true, use na rather than ni</td></tr>
+            <tr><td>nu</td><td>clause marker</td><td>introduces a postposed clause</td></tr>
+            <tr><td>ne</td><td>not/non-</td><td>negation, placed before the negated element</td></tr>
+            <tr><td>no</td><td>of (possessive)</td><td>indicates that what follows belongs to what precedes</td></tr>
+            <tr><td>non</td><td>descriptive (of)</td><td>turns a word into an adjective</td></tr>
+            <tr><td>nas</td><td>so</td><td></td></tr>
+            <tr><td>nis</td><td>although</td><td></td></tr>
+            <tr><td>nus</td><td>continuation</td><td>connects two short sentences; equivalent to English and, French et, Japanese て</td></tr>
+            <tr><td>nos</td><td>because</td><td></td></tr>
+            <tr><td>nen</td><td>but</td><td></td></tr>
+            <tr><td>nua</td><td>-ize/change</td><td></td></tr>
+            <tr><td>nio</td><td>like</td><td>forms analogical adverbs</td></tr>
+            </table>
+
+            <h3>How to use nus</h3>
+            <p>nus is used to connect two short sentences</p>
+            <p>hastion kio vasly no kunua, nus jo vasly lojon maspanon lanvio.<br/>,.<br/>God feared humanity's unity, and so gave humanity different languages.</p>
+
+            <h3>Passive and topic</h3>
+            <p>jas is the passive marker, and under certain conditions it can also serve as a topic marker (generally when a topic sentence is needed, e.g. in comparative sentences).</p>
+            <p>se jas kionua.. I was frightened.</p>
+            <p>losnuavyvas jas kovas kasnua.. The diplomat was hurt by soldiers.</p>
+
+            <h3>Causative</h3>
+            <p>jo (make) expresses causation: jo lostua los  drive a car (make the car move).</p>
+            </div>
+
+            
+            <div id="num">
+            <h2>[Numerals and quantity]</h2>
+            <h3>Cardinals</h3>
+            <p>pa one, pe two, pas three, pan four, pin five, pen six, pon seven, py eight, pio nine, pua zero</p>
+            <p>Two digits are separated by a small separator ('), as in ' 67.</p>
+
+            <h3>Large numbers (scientific notation)</h3>
+            <p>Using papuapua directly for one hundred is a bit cumbersome, so a scientific-notation-like way of speaking was added:</p>
+            <p>panape(pua) = one + two zeros = one hundred; pataspin na pas(pua) = 1.5 × 10³</p>
+
+            <h3>Ordinals</h3>
+            <p>Prefix vys-: vyspa first, vyspape twelfth.</p>
+
+            <h3>Fractions</h3>
+            <p>Infix -ja-: pajape one half, pejapin two fifths. -japanape means "percent".</p>
+
+            <h3>The measure word system</h3>
+            <p>Units are formed with "kon + property + vys": kontis(vys) metre, kontaten(vys) kilogram, panamaspaskontatenvy gram (one thousandth of a kilogram).</p>
+            <p>Common time units use "ty" (from "the hourglass is full"): ty second, taty minute, hyty year, vaty decade, vasty century, huaty month, hoty day.</p>
+            </div>
+
+            <div id="ti">
+            <h2>[Aspect]</h2>
+            <p class="word">//This part was added on 2026/11/28.</p>
+            <p>Vaslanvio aspect exists as a verb complement.</p>
+            <p>Aspect has a very long history in Vaslanvio; at first aspect was part of tense, and the old description was as follows:</p>
+            <ul>
+                <li>-jon perfect (only used in word formation)</li>
+                <li>-ju future (only used in word formation)</li>
+                <li>-kos progressive (only used in word formation)</li>
+                <li>-kus past (only used in word formation)</li>
+            </ul>
+            <p>In later designs, agglutinative tense was completely abolished. But the vocabulary already had many words using -jon and -ju, such as losjon arrive and losju go.</p>
+            <p>So -kos and -kus were deleted completely, and only one existing word is related to these two suffixes: jakus from (formerly at)</p>
+            <p>And -jon and -ju became aspect complements.</p>
+            <p>Generally, when you need to emphasize that an action is completed or about to happen, you can freely add -jon after the verb for the perfective, or -ju for the prospective.</p>
+            <p>This does not violate the principle of ease of learning, and should be fairly fair to native speakers of various languages.</p>
+            </div>
+
+            <div id="sentence">
+            <h2>[Sentence structure and word order]</h2>
+            <h3>Basic word order</h3>
+            <p>Subject → Verb → Object (SVO). Vaslanvio is an analytic language, and keeping SVO order is important.</p>
+            <p>kionvi lujon pa kyvi.. The cat saw a mouse.</p>
+            <p class="word">kionvi cat  lujon saw  pa one  kyvi mouse</p>
+            <p>se je so hashe na lyvy ja si.. I love this world and everything in it.</p>
+            <p class="word">se I  je like  so this  hashe world  na and  lyvy all; everything  ja in  si third person singular</p>
+
+            <h3>Position of modifiers</h3>
+
+            <li>Adjective → before the modified word</li>
+            <li>Adverb → at the beginning of the sentence or after the verb</li>
+            <li>Clause → after the modified word (introduced by nu)</li>
+
+            <p>This arrangement is not strictly required.</p>
+
+            <h3>Two forms of clauses</h3>
+            <p>In less rigorous usage, a clause can be packaged as an adjective, as in Chinese (relativization). Since Vaslanvio adjectives come before nouns, this method can put the clause first:</p>
+            <p>su lio pe hihe nu ne lio vas..<br/>su lio pe ne lio vas non hihe..<br/>Here there are two islands with no people.</p>
+            <p class="word">su here  lio exist  pe two  hihe island  nu clause marker  ne not  vas person  non descriptive marker</p>
+
+            <h3>Indirect object</h3>
+            <p>"Give X to Y" uses lon (give): tasvas lon [mama] pa teva.[]. The child gave mom a flower.</p>
+            <p class="word">tasvas child  lon give  [mama] mom  pa one  teva flower</p>        
+
+            </div>
+
+            <div id="clause">
+            <h2>[Clauses]</h2>
+            <h3>Postposed clauses</h3>
+            <p>Use the clause marker nu; the clause comes after the word it modifies:</p>
+            <p>su lio pe hihe nu ne lio vas.. Here there are two islands with no people.</p>
+            <p class="word">su here  lio exist  pe two  hihe island  nu clause marker  ne not  vas person</p>
+            <p>nus ton len pa tistua nu konkua losjon has.. Try to build a tower that reaches the sky.</p>
+            <p class="word">nus continuation marker  ton try  len make; build; do  pa one  tistua tower  nu clause marker  konkua can  losjon reach  has sky</p>
+
+            <h3>Nominal clauses</h3>
+            <p>A clause introduced by nu can serve directly as subject or object:<br/>kasvas tyjon jen lio pa menvio, nu nan kivas ne len lyvy.<br/>,.<br/>The only condition for the wicked to win is for the good to stand by and do nothing.</p>
+            <p class="word">kasvas bad person  tyjon victory  jen only  lio exist  pa one  menvio condition  nus continuation marker  nan is  kivas good person  ne not  len make; build; do  lyvy everything</p>
+            <h3>Two forms of clauses</h3>
+            <p>In less rigorous usage, a clause can be packaged as an adjective, as in Chinese (relativization). Since Vaslanvio adjectives come before nouns, this method can put the clause first:</p>
+            <p>su lio pe hihe nu ne lio vas..<br/>su lio pe ne lio vas non hihe..<br/>Here there are two islands with no people.</p>
+            <p class="word">su here  lio exist  pe two  hihe island  nu clause marker  ne not  vas person  non descriptive marker</p>
+            </div>
+
+            <div id="question">
+            <h2>[Questions]</h2>
+            <h3>Yes/no questions</h3>
+            <p>Add the question particle sen at the end of a declarative sentence.<br/>sa losjon [tupelin] sen.[]. Have you arrived in Dublin?</p>
+            <p class="word">sa you losjon arrive [tupelin] Dublin sen question particle</p>
+            <p>Raise the intonation at the end of the sentence when reading aloud.</p>
+
+            <h3>Wh-questions</h3>
+            <p>The word order does not change; only the question word is put in the corresponding position, and sen is generally not added at the end.</p>
+            <table border="1">
+            <tr><th>Question word</th><th>Meaning</th><th>Example</th></tr>
+            <tr><td>sus</td><td>what</td><td>so nan sus?. What is this?</td></tr>
+            <tr><td>sy</td><td>who</td><td>sy nan pa likinon na maskunon totaslavy.. Who is a soft and sweet little cake?</td></tr>
+            <tr><td>sua</td><td>where</td><td>sa losjon sua? Where did you go?</td></tr>
+            <tr><td>sys</td><td>when</td><td></td></tr>
+            <tr><td>sio</td><td>how</td><td></td></tr>
+            <tr><td>jansus</td><td>why</td><td></td></tr>
+            <tr><td>suspa</td><td>which</td><td></td></tr>
+            </table>
+
+            <h3>Strengthening a question</h3>
+            <p>A question word combined with sen can express "on earth/after all": sa losjon sua sen.. Where on earth did you go?</p>
+            <p class="word">sa you losjon arrive sua where sen question particle</p>
+            </div>
+
+            <div id="tense">
+            <h2>[Expressing time]</h2>
+            <h3>Tense particles</h3>
+            <p>mavin past, muvin present, mivin future. They are placed at the beginning or end of the sentence and do not change the verb.</p>
+            <p>Vaslanvio has no perfect tense, but it does have perfective aspect.</p>
+
+            <h3>Adverbs of time</h3>
+            <table border="1">
+            <tr><th>Word</th><th>Meaning</th></tr>
+            <tr><td>tusvin(nio)</td><td>always</td></tr>
+            <tr><td>tisvin(nio)</td><td>often</td></tr>
+            <tr><td>tosvin(nio)</td><td>sometimes/occasionally</td></tr>
+            <tr><td>neliovin(nio)</td><td>never</td></tr>
+            <tr><td>masvin(nio)</td><td>never ever</td></tr>
+            <tr><td>vinly</td><td>every time</td></tr>
+            <tr><td>penio</td><td>again/anew</td></tr>
+            <tr><td>manio</td><td>still</td></tr>
+            <tr><td>vinjon</td><td>until (time)</td></tr>
+            <tr><td>vinkus</td><td>since (time)</td></tr>
+            <tr><td>jamiso</td><td>from then on</td></tr>
+            </table>
+
+            <h3>Expressing periods</h3>
+            <p>vin (time) acts as the measure word for "time, occurrence" in compounds: pa vin once, pe vin twice, vyspa vin the first time.</p>
+            <p>The prefix ma- indicates early/young: mavas baby, mavatio tadpole.</p>
+            <p>Period nouns: tastavin adolescence, tavin adulthood, tustavin old age.</p>
+            <p>The four seasons: vavin spring, kavin summer, kinvin autumn, kovin winter.</p>
+            <p>Day and night: hyvin daytime, huavin evening/night, hymovin early morning/morning, hymevin noon/afternoon.</p>
+
+            <h3>Space and time share one set of morphemes</h3>
+            <p>In Vaslanvio, time is seen as a number line with an arrow pointing right, and "left/right" replaces "before/after": ma (left) → past, mu (middle) → present, mi (right) → future. Thus mavin/muvin/mivin are built like milos (walk to the right).</p>
+            </div>
+
+            <div id="cond">
+            <h2>[Hypotheticals, conditions and concessions]</h2>
+            <table border="1">
+            <tr><th>Word</th><th>Meaning</th><th>Example</th></tr>
+            <tr><td>jos</td><td>if</td><td>jos san le kankin.. If we press the button</td></tr>
+            <tr><td>jos ... nus ...</td><td>if ... then ...</td><td></td></tr>
+            <tr><td>jen ... nus ...</td><td>only if ... then ...</td><td></td></tr>
+            <tr><td>jajen</td><td>as long as</td><td></td></tr>
+            <tr><td>jakua</td><td>although/even if</td><td>san losju kivos jakua, san ne masliojon.,. Even if we go to the land of plenty, we will not disappear.</td></tr>
+            <tr><td>jamua</td><td>except/unless</td><td>ho nin tenon, vavos jamua.,. Nature is beautiful, except for the forest.</td></tr>
+            <tr><td>lyvynio</td><td>no matter</td><td>se losjon lyvynio sua.. No matter where I go.</td></tr>
+            <tr><td>vyjon (so)</td><td>since (that is so)</td><td>vyjon so, se losjon [kelakevo](sion).,[]. Since that is so, I went to Kraków.</td></tr>
+            <tr><td>nis ... nen ...</td><td>although ... but ...</td><td></td></tr>
+            <tr><td>nos ... nas ...</td><td>because ... so ...</td><td></td></tr>
+            </table>
+            </div>
+
+            <div id="discourse">
+            <h2>[Discourse connection and focus]</h2>
+            <h3>Connectors</h3>
+            <table border="1">
+            <tr><th>Word</th><th>Meaning</th></tr>
+            <tr><td>nus</td><td>continuation (and so, then)</td></tr>
+            <tr><td>nas</td><td>so</td></tr>
+            <tr><td>nos</td><td>because</td></tr>
+            <tr><td>nis</td><td>although</td></tr>
+            <tr><td>nen</td><td>but</td></tr>
+            <tr><td>nusly</td><td>in short/in any case</td></tr>
+            <tr><td>jamiso</td><td>from then on</td></tr>
+            </table>
+
+            <h3>Focus and scalar operators</h3>
+            <table border="1">
+            <tr><th>Word</th><th>Meaning</th><th>Example</th></tr>
+            <tr><td>jen</td><td>only</td><td>jen lio pa menvio  there is only one condition/premise</td></tr>
+            <tr><td>ly</td><td>all</td><td>lynon san la hi. . We all drink water.</td></tr>
+            <tr><td>tusjen</td><td>even</td><td>tusjen si jusjon sa no lenvy. . Even he knows your work.</td></tr>
+            <tr><td>masnus</td><td>instead/yet</td><td>masnus si lonlion se. . Instead he helped me.</td></tr>
+            <tr><td>hononnio</td><td>also</td><td></td></tr>
+            </table>
+            <p>If ambiguity is possible, a focus operator should be placed immediately before the emphasized element: se hononnio la pa hi  (I too drink water, with the focus on "I").</p>
+            <h3>Tone</h3>
+            <p>-kua probably ... I suppose  -sen question marker  kennio certainly/must/obviously  konkuanio possibly/probably  konkuation please</p>
+            <h3>kisa lu lanvio no mekonvy nu vaslanvio.<br/>.<br/>Thank you for reading the Vaslanvio grammar.</h3>
+            </div>
+
+            <div id="syntax">
+            <p class="word">Syntax used to be scattered throughout the vocabulary; from 2026/11/26 I began to organize and supplement the undefined syntax. The following is the result of organizing syntax and example sentences.</p>
+            <p class="word">//It is now November 27. Although I have not yet started formally writing the organized material into the grammar document, I have deeply felt the importance of organizing syntax. For example, in Vaslanvio one cannot yet say "I dreamed of a potato"; one can only say "in my dream there is a potato" (ja seno masvos, lio pa tokeva.), and it is quite hard to decide whether the second half should be "lio pa tokeva" or "pa tokeva lio", or "su/sion lio pa tokeva". But there is almost no difference in fast speech (I hope), so I don't plan to strictly regulate syntax; being able to express the meaning is enough. Of course, if you can speak Vaslanvio using the syntax below, ambiguity will obviously be even smaller.</p>
+            <p class="word">//The workload of making an English official site is getting bigger and bigger (annoyed)</p>
+            <ol>
+                <li>
+                    <p>SVO word order</p>
+                    <p>sa la pa tokeva.<br/>.<br/>You eat a potato.</p>
+                    <p class="word">sa-subject (you) la-predicate (eat) pa tokeva-object (a potato)</p>
+                </li>
+                <li>
+                    <p>Negation</p>
+                    <p>so ne nan pa tokeva.<br/>.<br/>This is not a potato.</p>
+                    <p class="word">so-this ne-not nan-copula before a noun pa tokeva-a potato</p>
+                    <p class="word">It is recommended to put the negator ne before the part to be negated. Putting it after is not recommended; it is very likely to cause ambiguity.</p>
+                </li>
+                <li>
+                    <p>Adjectives before the noun</p>
+                    <p>[konsutantin]tion lo pa kionnon kyvi.<br/>[].<br/>Mr. Constantine has a cute mouse.</p>
+                    <p class="word">[konsutantin]tion-Mr./Ms. Constantine lo-have pa-1 kionnon-preposed adjective (cute) kyvi-mouse</p>
+                </li>
+                <li>
+                    <p>Adverbs after the verb</p>
+                    <p>[tute]tion kinlosjon kosvinnio.<br/>[].<br/>Ms. Tudor fell asleep quickly.</p>
+                    <p class="word">[tute]tion-Mr./Ms. Tudor kinlosjon-sleep+perfective complement kosvinnio-quickly</p>
+                    <p style="opacity:0.6">//Below is a sentence that does not follow the adverb-postposing rule, but is very natural.</p>
+                    <p>sano lenve, jansus sonio, nekisvonnio, nin tuskanon.<br/>,,,.<br/>Your hands, why so, unbelievably burning hot.</p>
+                    <p class="word">sano-your lenve-hand jansus-why sonio-like this nekisvonnio-unbelievably nin-copula before an adjective tuskanon-burning hot</p>
+                </li>
+                <li>
+                    <p>Adverbs at the beginning/end of the sentence modifying the whole sentence</p>
+                    <p>netusnio, [lankahisuto]tion maskunua.<br/>,[].<br/>Ms. Lancaster gently left/let go.</p>
+                    <p class="word">netusnio-slightly; gently [lankahisuto]tion-Mr./Ms. Lancaster maskunua-let go; leave</p>
+                </li>
+                <li>
+                    <p>Postposed clauses</p>
+                    <p>jamen nan pa hivos, nu ja kavos.<br/>,.<br/>Ahead is an ocean in the tropics.</p>
+                    <p class="word">jamen-ahead nan-copula before a noun pa hivos-an ocean nu-clause adjective ja-at kavos-tropics</p>
+                    
+                </li>
+                <li>
+                    <p>Relativized clauses</p>
+                    <p>jamen nan pa jakavosnon hivos.<br/>.<br/>Ahead is an ocean in the tropics.</p>
+                    <p class="word">jamen-ahead nan-copula before a noun pa-1 jakavosnon-in the tropics (clause relativized) hivos-ocean</p>
+                </li>
+                <li>
+                    <p>Preposed genitive (possession)<span style="opacity:0.6">A no B (B of A)</span></p>
+                    <p>seno losve vekas.<br/>.<br/>My foot hurts.</p>
+                    <p class="word">se-I no-preposed genitive (A no B → B of A) losve-foot vekas-hurt</p>
+                </li>
+                <li>
+                    <p>Postposed genitive/noun complement<span style="opacity:0.6">A nu B (A of B)</span></p>
+                    <p>tava nu [valua]tion, lo tova (nu) jame.<br/>[],().<br/>Mr. Valois's tree has apples on it.</p>
+                    <p class="word">tava-tree; arbor nu-clause marker (here used as a postposed genitive) [valua]tion-Mr./Ms. Valois lo-have tova-apple (nu)-omitting nu here causes no ambiguity, so omission is generally recommended jame-on it</p>
+                </li>
+                <li>
+                    <p>Possessive pronouns</p>
+                    <p>tustiske nan [hapesupon]tion no.<br/>[].<br/>The marshmallow is Mr. Habsburg's.</p>
+                    <p class="word">tustiske-marshmallow nan-copula before a noun [hapesupon]tion no-Mr. Habsburg's</p>
+                    <p class="word">Actually this is equivalent to omitting "marshmallow" after Mr. Habsburg.</p>
+                </li>
+                <li>
+                    <p>Description</p>
+                    <p>so nan hivos(non) mekiovy(non) vyly.<br/>()().<br/>This is the maritime law system.</p>
+                    <p class="word">so-this nan-copula before a noun hivos(non)-maritime (of) mekiovy(non)-legal (of) vyly-system; framework</p>
+                    <p class="word">Strictly speaking, in the compound (sea + law + system) the first two words should be turned into adjectives. But keeping them unchanged is recommended, because no ambiguity arises.</p>
+                </li>
+                <li>
+                    <p>Entity copula (the copula followed by a noun)</p>
+                    <p>tokeva nan lavy.<br/>.<br/>A potato is food.</p>
+                    <p class="word">tokeva-potato nan-copula before a noun lavy-food</p>
+                </li>
+                <li>
+                    <p>Property copula (the copula followed by an adjective)</p>
+                    <p>tokeva nin kenon.<br/>.<br/>Potatoes are delicious.</p>
+                    <p class="word">tokeva-potato nin-copula before an adjective kenon-delicious</p>
+                </li>
+                <li>
+                    <p>Possession</p>
+                    <p>[lomanove]tion lo pe kionvi.<br/>[].<br/>Ms. Romanov has two cats.</p>
+                    <p class="word">[lomanove]tion-Mr./Ms. Romanov lo-have (possession) pe kionvi-two cats</p>
+                </li>
+                <li>
+                    <p>Existence</p>
+                    <p>se lio.<br/>.<br/>I exist.</p>
+                    <p class="word">se-I lio-have; exist</p>
+                    <p>su lio pa toten.<br/>.<br/>There is a ball here.</p>
+                    <p class="word">su-here lio-have; exist pa toten-a ball</p>
+                </li>
+                <li>
+                    <p>Location</p>
+                    <p>[vitolija]tion ja mepatua.<br/>[].<br/>Mr. Victoria is in the palace.</p>
+                    <p class="word">[vitolija]tion-Mr./Ms. Victoria ja-at mepatua-palace</p>
+                </li>
+                <li>
+                    <p>Yes/no questions</p>
+                    <p>[vokujama]tion nan vyjusvas sen.<br/>[].<br/>Is Mr. Fukuyama a chemist?</p>
+                    <p class="word">[vokujama]tion-Mr./Ms. Fukuyama nan-copula before a noun vyjusvas-chemist sen-question marker</p>
+                </li>
+                <li>
+                    <p>Wh-questions</p>
+                    <p>sa losju sua.<br/>.<br/>Where are you going?</p>
+                    <p class="word">sa-you losju-go sua-where</p>
+                </li>
+                <li>
+                    <p>Emphatic wh-questions</p>
+                    <p>sa nan sy sen.<br/>.<br/>Who on earth are you?</p>
+                    <p class="word">sa-you nan-copula before a noun sy-who sen-question marker (used with a wh-word to strengthen the tone)</p>
+                </li>
+                <li>
+                    <p>Comparison</p>
+                    <p>tokeva nin jinkenon.<br/>.<br/>Potatoes are tastier.</p>
+                    <p class="word">tokeva-potato nin-copula before an adjective jinkenon-tastier</p>
+                    <p>hivos jas, se jinje hevos.<br/>,.<br/>As for the ocean, I prefer the land.</p>
+                    <p class="word">hivos-ocean jas-passive marker (here used as a topic marker) se-I jinje-prefer hevos-land</p>
+                    <p>hua jas, hy nin jintanon.<br/>,.<br/>As for the moon, the sun is bigger. (The sun is bigger than the moon.)</p>
+                    <p class="word">hua-moon jas-passive marker (here used as a topic marker) hy-sun nin-copula before an adjective jintanon-bigger</p>
+                    <p>[vahas] nin jinta [hinkulan] (non).<br/>[][]().<br/>France is bigger than England.</p>
+                    <p class="word">[vahas]-France nin-copula before an adjective jinta-bigger [hinkulan]-England non-descriptive (here the comparison is packaged as an adjective)</p>
+                    <p style="opacity:0.6">//In comparative sentences jas is often used as a topic marker; this is a historical leftover. jas was originally a topic marker, but after it was found that some topic sentences resemble passive sentences and the passive marker was missing, jas gradually evolved into a passive marker, and almost only retains its topic function in comparative sentences</p>
+                </li>
+                <li>
+                    <p>Indirect object</p>
+                    <p>[tanaka]tion lon se pa teva.<br/>[].<br/>Mr. Tanaka gives me a flower.</p>
+                    <p class="word">[tanaka]tion-Mr./Ms. Tanaka lon-give se-me (indirect object) pa teva-a flower</p>
+                </li>
+                <li>
+                    <p>Conditions</p>
+                    <p>jos kuanon vin losjon, tamepa [konsutantin] maslos tishionnio mivin.<br/>,[].<br/>If the right time comes, Emperor Constantine will return like lightning.</p>
+                    <p class="word">jos-if kuanon-correct vin-time losjon-reach (perfective of movement) tamepa-emperor [konsutantin]-Constantine maslos-return tishionnio-like lightning mivin-future</p>
+                </li>
+                <li>
+                    <p>Concession</p>
+                    <p>[konsutantinpon] jas masky jakua.<br/>[].<br/>Even if Constantinople has fallen.</p>
+                    <p class="word">[konsutantinpon]-Constantinople jas masky-be occupied; fall jakua-in the case that ... is true (even if)</p>
+                    <p class="word">Actually one can also say tanvos[konsutantinpon] (the city of Constantinople), [konsutantinpon]sion (there, Constantinople)</p>
+                </li>
+                <li>
+                    <p>Exclusion</p>
+                    <p>se masje vis, tevis jamua.<br/>,.<br/>I hate bugs, except ants.</p>
+                    <p class="word">se-I masje-hate vis-bug tevis-ant jamua-outside (the topic I am discussing)</p>
+                </li>
+                <li>
+                    <p>Following and leading</p>
+                    <p>jamin [hahilan]kovas./[hahilan]kovas jamen.<br/>[]./[].<br/>Under the leadership of the Irish army.</p>
+                    <p class="word">jamin-behind (following) [hahilan]kovas-Irish army jamen-in front</p>
+                    <p>jamen [hahilan]kovas./[hahilan]kovas jamin.<br/>[]./[].<br/>To lead the Irish army.</p>
+                    <p class="word">jamen-in front of (leading) [hahilan]kovas-Irish army jamin-behind</p>
+                    <p style="opacity:0.6">//The reason jamen and jamin are glossed slightly differently in the sentences above is that if jamen/jamin is followed by a noun, it is treated as an abbreviation of ja...no men/ja...no min</p>
+                </li>
+                <li>
+                    <p>No matter</p>
+                    <p>sa losjon lvyvnio sua.<br/>.<br/>No matter where you go.</p>
+                    <p class="word">sa-you losjon-reach (perfective of movement) lyvynio-no matter sua-where</p>
+                </li>
+                <li>
+                    <p>Focus operators</p>
+                    <p style="opacity:0.6">This part has its own section and example sentences: jen (only), ly (all), tusjen (even), masnus (instead), hononnio (also)</p>
+                </li>
+                <li>
+                    <p>All/everything</p>
+                    <p>lynon san la hi.<br/>.<br/>We all drink water.</p>
+                    <p class="word">lynon-all san-we la-eat/drink hi-water</p>
+                    <p class="word">One can also say san ly la hi. But this uses a floating ly; in most cases there is no ambiguity, but expressing it with the adjective lynon or the adverb lynio is still recommended.</p>
+                    <p>ne lynon san la hi.<br/>.<br/>Not all of us drink water.</p>
+                    <p class="word">ne-not lynon-all san-we la-eat/drink hi-water</p>
+                    <p>lynon san ne la hi.</p>
+                </li>
+                <li>
+                    <p>Coordination</p>
+                    <p>tokeva na kehatio nin kenon.<br/>.<br/>Potatoes and tomatoes are delicious.</p>
+                    <p class="word">tokeva-potato na-and kehatio-tomato nin-copula before an adjective kenon-delicious</p>
+                </li>
+                <li>
+                    <p>Continuation/sentence connection</p>
+                    <p>teva nin likinon, nus tisva nin maskunon.<br/>,.<br/>The flowers are fragrant, and the grass is soft.</p>
+                    <p class="word">teva-flower nin-copula before an adjective nus-continuation tisva-grass maskunon-soft</p>
+                </li>
+                <li>
+                    <p>Causative</p>
+                    <p>hashi jo teva kannua.<br/>.<br/>The rain makes the flowers bloom.</p>
+                    <p class="word">hashi-rain jo-make teva-flower kannua-open</p>
+                </li>
+                <li>
+                    <p>Causative + negation</p>
+                    <p>[kape]tion ne jo hashe jintenon.<br/>[].<br/>Ms. Capet did not make the world a better place.</p>
+                    <p class="word">[kape]tion-Mr./Ms. Capet ne-not jo-make hashe-world jintenon-better</p>
+                    <p class="word">Generally jo needs an object and a complement, and the complement is usually a verb; here is a special example using an adjective.</p>
+                </li>
+                <li>
+                    <p>Causative (the complement has its own object)</p>
+                    <p>[hohensolen]tion jo si lujon pa kyvi.<br/>[].<br/>Mr. Hohenzollern made him see a mouse.</p>
+                    <p class="word">[hohensolen]tion-Mr. Hohenzollern jo-make si-third person singular lujon-see pa kyvi-a mouse</p>
+                </li>
+                <li>
+                    <p>Reflexive</p>
+                    <p>vas, jusju sasu.<br/>,.<br/>O human, know yourself.</p>
+                    <p class="word">vas-person (here in the vocative function) jusju-go and know; go and learn (prospective of learn) sa-you su-...self</p>
+                </li>
+                <li>
+                    <p>Passive (without an explicit agent)<span style="opacity:0.6">A jas B (A undergoes action B)</span></p>
+                    <p>kinmy jas kannua.<br/>.<br/>The door was opened.</p>
+                    <p class="word">kinmy-door jas-passive marker kannua-open</p>
+                </li>
+                <li>
+                    <p>Passive (with an agent)<span style="opacity:0.6">A jas B C (A undergoes action C by B)</span></p>
+                    <p>movas jas kovas kasnua.<br/>.<br/>Civilians were attacked by soldiers.</p>
+                    <p class="word">movas-civilian jas-passive marker kovas-soldier kasnua-hurt; attack</p>
+                </li>
+                <li>
+                    <p>Passive + negation</p>
+                    <p>[napelehon]tion jas ne jomualos.<br/>[].<br/>Mr. Napoleon was not exiled.</p>
+                    <p class="word">[napelehon]tion-Mr./Ms. Napoleon jas-passive marker ne-not jomualos-exile</p>
+                    <p class="word">If you look at the corpus, you will find that most negative passive sentences put ne after jas; this is a historical leftover from when jas was a topic marker. Actually it is smoother to put ne before jas. This is a free choice.</p>
+                </li>
+                <li>
+                    <p>Causative + passive</p>
+                    <p>se jas jomualos.<br/>.<br/>I was expelled.</p>
+                    <p class="word">se-I jas-passive marker jomualos-expel (the word is decomposed as make move outward)</p>
+                </li>
+                <li>
+                    <p>Using tense particles</p>
+                    <p>sis lojon lynon hashe mivin.<br/>.<br/>They will get the whole world.</p>
+                    <p class="word">sis-third person plural lojon-get (perfective of have) lynon-all hashe-world mivin-tense particle (future)</p>
+                </li>
+                <li>
+                    <p>Or/exclusive or</p>
+                    <p>pa konua sen, ni pa tusmykas sen.<br/>,.<br/>Is it a war? Or a plague?</p>
+                    <p class="word">pa-one konua-war sen-question ni-or pa-one tusmykas-plague sen-question</p>
+                </li>
+                
+                <li>
+                    <p>From / from ... to ... (jakus / jakus...tunua)</p>
+                    <p>jakus [julopa] tunua [sonko].<br/>[][]<br/>From Europe to China.</p>
+                    <p class="word">jakus-from [julopa]-Europe tunua-to [sonko]-China</p>
+                    <p class="word">//jakus...tunua is the Indo-European habit, while native Chinese speakers may be more used to jakus...losjon; both are fine.</p>
+                </li>
+                
+                <li>
+                    <p>With/by means of (jale)</p>
+                    <p>jale vevio.<br/>.<br/>With a computer program.</p>
+                    <p class="word">jale-with vevio-program</p>
+                </li>
+                
+                <li>
+                    <p>Together with (jana/honio)</p>
+                    <p>se na sa kanpenio [loma] honio./se kanpenio [loma] jana sa.<br/>[]./[].<br/>I revive Rome together with you.</p>
+                    <p class="word">se-I sa-you na-coordination kanpenio-revive; restore [loma]-Rome honio-together (adverb) jana-accompanied by; together with (adverbial)</p>
+                </li>
+
+                <li>
+                    <p>*Omission of locative prepositions*</p>
+                    <p>kiskan jama kiskin.<br/>.<br/>The genius is to the left of the fool.</p>
+                    <p class="word">kiskan-genius jama-on the left side of (abbreviation of ja...no ma) kiskin-fool</p>
+                    <p style="opacity:0.8">All locative prepositions can be abbreviated like this without causing ambiguity. When jama is followed by a noun, it is by default an abbreviation of ja...no ma (on the left side of ...); when it is not, it is simply "on the left".</p>
+                </li>
+                
+                <li>
+                <p>When (javin)</p>
+                <p>javin san lumen pa ven, ...<br/>,...<br/>When we face a piece of text ...</p>
+                <p class="word">javin-when san-we lumen-face pa-one ven-text</p>
+                </li>
+                
+                <li>
+                <p>Along (jatis)</p>
+                <p>san los jatis tanvio.<br/>.<br/>We walk along the pipe.</p>
+                <p class="word">san-we los-walk jatis-along tanvio-pipe</p>
+                </li>
+                
+                <li>
+                <p>Wear/live/ride/belong (jamy)</p>
+                <p>jamy pa teme.<br/>.<br/>Wearing a hat.</p>
+                <p class="word">jamy-wear pa-one teme-hat</p>
+                </li>
+                
+                <li>
+                    <p>Mutual preposition</p>
+                    <p>jape vasly, pa von liojon.<br/>,.<br/>Among humans, an idea arose.</p>
+                    <p class="word">jape-between ... vasly-humanity pa-1 von-idea liojon-appear</p>
+                </li>
+                
+                <li>
+                    <p>Before/after in time (jama / jami)</p>
+                    <p>jamapa the previous one; jamipa the next one.</p>
+                    <p>jama tonvin not long ago; jami tonvin not long after.</p>
+                    <p class="word">These don't really count as syntax, but I don't want to create so many more sentences.</p>
+                </li>
+                
+                <li>
+                    <p>jatu just now; jatuavin at the start; jatyvin finally.</p>
+                    <p class="word">There is already the quite rigorous jama tonvin for "just now"; jatu is actually a leftover colloquialism.</p>
+                </li>
+                
+                <li>
+                    <p>At most/at least (jametis / jamotis)</p>
+                    <p>se lo pas tokeva ja metis./vys nu se no tokeva, metis nan pas.<br/>./,.<br/>I have at most three potatoes. / The number of my potatoes has an upper limit of three.</p>
+                    <p class="word">se-I lo-have pas-3 tokeva-potato ja metis-at most vys-number nu-clause marker (here a postposed genitive/complement) metis-upper limit nan-copula before a noun</p>
+                </li>
+                
+                <li>
+                    <p>While ... while ... (javin...na...)</p>
+                    <p>javin la [kohi], na la vahi.<br/>[],.<br/>Drink coffee while drinking tea.</p>
+                    <p class="word">javin-when la-eat/drink [kohi]-coffee na-and la-drink vahi-tea</p>
+                </li>
+                
+                <li>
+                    <p>As soon as ... then ... (javin...nus...)</p>
+                    <p>javin la [kohi], nus nana kekutis.<br/>[],.<br/>As soon as you drink coffee, add sugar.</p>
+                    <p class="word">javin-when la-eat/drink [kohi]-coffee nus-continuation (here together with javin expresses "as soon as ... then ...") nana-add kekutis-sugar</p>
+                </li>
+                
+                <li>
+                    <p>Only if ... then ... (jen...nus...)</p>
+                    <p>jen kivas ne len lyvy, nus kasvas tyjon.<br/>,.<br/>Only if the good do nothing will the wicked succeed.</p>
+                    <p class="word">jen-only kivas-good person ne-not len-do lyvy-everything nus-continuation (here together with jen expresses "only if ... then ...") kasvas-wicked person tyjon-succeed</p>
+                </li>
+                
+                <li>
+                    <p>More and more ... (continuously more ...)</p>
+                    <p>jinnio losnuanio.<br/>More and more intense/big/deep in degree.</p>
+                    <p class="word">The phrase above is probably mostly colloquial and can describe any situation that keeps deepening.</p>
+                    <p>kovin jinkononnua losnuanio.<br/>.<br/>Winter is getting colder and colder.</p>
+                    <p class="word">kovin-winter jin...nua losnuanio-literally "continuously more ...-ize" kononnua-get cold</p>
+                    <p class="word">//This sentence seems a little abstract.</p>
+                </li>
+
+                <li>
+                    <p>The more ... the more ... (jin...nio)</p>
+                    <p>sa jus jinnio, sa jusjon jintusnonnio.<br/>,.<br/>The more you study, the more you know.</p>
+                    <p class="word">sa-you jus-study jinnio-more (bigger/deeper/more, generic) jusjon-know (perfective of study) jintusnonnio-more.</p>
+                </li>
+                
+                <li>
+                    <p>Put ... into ... (jo...mylosnua...)</p>
+                    <p>jo toku mylosnua muakio.<br/>.<br/>Put money into colonization.</p>
+                    <p class="word">jo-make toku-money mylosnua-invest muakio-colonize</p>
+                </li>
+                
+                
+                <li>
+                    <p>Ability modality (konkua)</p>
+                    <p>konmi[loma] konkua kanpenio.<br/>[].<br/>The Eastern Roman Empire can be revived.</p>
+                    <p class="word">konmi[loma]-Eastern Rome konkua-can; possibly kanpenio-revive; restore</p>
+                    <p class="word">konkua covers both "can" and "possibly". Formerly konkua/kenkua were distinguished (objective possibility/subjective permission), but that was a bit anti-human, so they were unified as konkua.</p>
+                </li>
+                
+                <li>
+                    <p>Want/need (lislion / lion)</p>
+                    <p>se lislion lavy.<br/>.<br/>I want food.</p>
+                    <p class="word">se-I lislion-want lavy-food</p>
+                    <p>[julopa] lion jo toku mylosnua muakio.<br/>[].<br/>Europe needs to put money into colonization.</p>
+                    <p class="word">[julopa]-Europe lion-need jo-make toku-money mylosnua-invest muakio-colonize</p>
+                </li>
+                
+                <li>
+                    <p>Should (konken)</p>
+                    <p>san konken kuslen tisvinnonnio.<br/>.<br/>We should wait a long time.</p>
+                    <p class="word">san-we konken-should kuslen-wait tisvinnonnio-for a long time</p>
+                </li>
+                
+                <li>
+                    <p>Some tone words</p>
+                    <p>kennio-obviously; of course konnio-objectively; in fact konkuanio-probably; possibly konkuanon-really konkuanonnio-truly</p>
+                </li>
+                
+                <li>
+                    <p>Please (konkuation)</p>
+                    <p>hastion lonlion se konkuation.<br/>.<br/>O God, please help me.</p>
+                    <p class="word">hastion-god lonlion-help se-me konkuation-please</p>
+                </li>
+                
+                <li>
+                <p>Yes/no answers (ki / kua / kys / kas / ne)</p>
+                    <p>ki-okay kua-right; yes kys/kas/ne-no ne-not have</p>
+                </li>
+                
+                
+                <li>
+                    <p>Rhetorical question (ne … sen)</p>
+                    <p>si ne lo teme sen.<br/>Doesn't he have a hat?</p>
+                    <p class="word">si-he ne-not lo-have teme-hat sen-question</p>
+                </li>
+                        
+                <li>
+                    <p>Imperative</p>
+                    <p>lon se pa tokeva, konkuation.<br/>,.<br/>Please give me a potato.</p>
+                    <p class="word">lon-give se-me pa tokeva-a potato konkuation-please</p>
+                </li>
+                
+                <li>
+                    <p>Prohibition</p>
+                    <p>ne jamy teme.<br/>.<br/>Don't wear a hat.</p>
+                    <p class="word">ne-not jamy-wear teme-hat</p>
+                </li>
+                
+                <li>
+                    <p>Nominal clauses</p>
+                    <p>kasvas tyjon jen lio pa menvio, nu (nan) kivas ne len lyvy.<br/>,().<br/>The only condition for the wicked to win is for the good to stand by and do nothing.</p>
+                    <p class="word">kasvas-wicked person tyjon-victory jen-only lio-exist pa-one menvio-condition nu-clause marker nan-in rigorous usage it is best not to omit this here kivas-good person ne-not len-do lyvy-everything</p>
+                    <p class="word">//I seem to have mistakenly written nus in the original sentence, so that whenever I talked to an AI it kept reminding me "use nus, not nu, for nominal clauses". Now it is finally fixed</p>
+                </li>
+                
+                <li>
+                    <p>Purpose (jan)</p>
+                    <p>jan kastanlen pa hivi, san konken kuslen tisvinnonnio.<br/>,.<br/>In order to catch a fish, we need to wait a long time.</p>
+                    <p class="word">jan-in order to kastanlen-fish pa-one hivi-fish san-we konken-should kuslen-wait tisvinnonnio-for a long time</p>
+                </li>
+                
+            
+                
+                <li>
+                    <p>Direct quotation</p>
+                    <p>hastion lan: "lion hion."<br/>:''.''<br/>God said, "Let there be light."</p>
+                    <p class="word">hastion-god lan-say lion-need hion-light</p>
+                </li>
+
+                <li>
+                    <p>Indirect quotation</p>
+                    <p>hastion lan (nu) hion jas lion.<br/>().<br/>God said that light is needed.</p>
+                    <p class="word">hastion-god lan-say (nu)-clause marker (omitting it here causes no ambiguity) hion-light jas-passive marker lion-need</p>
+                </li>
+                
+                <li>
+                    <p>Superlative (jua)</p>
+                    <p>vavi nin juakistanon.<br/>.<br/>Life is the most important thing.</p>
+                    <p class="word">vavi-life nin-is juakistanon-most important</p>
+                </li>
+                
+                
+                <li>
+                    <p>Equative comparison/metaphor</p>
+                    <p>sa no tanve, nio hastevy.<br/>,.<br/>Your hair, like clouds.</p>
+                    <p class="word">sa-you no-of tanve-hair nio-like hastevy-cloud</p>
+                </li>
+                
+                <li>
+                    <p>Containers and measures</p>
+                    <p>se lo pa hi.<br/>.<br/>I have a glass of water.</p>
+                    <p class="word">se-I lo-have pa-one hi-water</p>
+                    <p class="word">//pa-one unit; one can also use hikutua (kettle), hitua (water bottle) and the like, as in pa hitua non hi.</p>
+                </li>
+                 
+                
+                <li>
+                    <p>Negative pronouns</p>
+                    <p>nelyvy no (single) ... </p>
+                </li>
+                
+                
+                <li>
+                    <p>Correlative coordination</p>
+                    <p>[haluva] na [vita] nan [hilas] tasven honio.<br/>[][][].<br/>Alpha and beta are both Greek letters.</p>
+                    <p class="word">[haluva]-alpha na-and [vita]-beta nan-copula before a noun [hilas] tasven-Greek letter honio-together</p>
+                </li>
+                
+                <li>
+                    <p>Some odd word-order questions (object relativization?)</p>
+                    <p>kyvi nu kionvi lujon.<br/>the mouse that the cat saw</p>
+                    <p>kyvi nu lujon kionvi.<br/>the mouse that saw the cat</p>
+                    <p class="word">kyvi-mouse nu-clause marker kionvi-cat lujon-see (perfective of see)</p>
+                    <p class="word">To prevent ambiguity, it is still very important to keep SVO order fixed in clauses. But native speakers of SOV languages may be puzzled by the two sentences above; this contradiction is universal, so one can only admit that SOV speakers have a slightly higher learning cost.</p>
+                </li>
+
+
+                <li>
+                    <p>Expressing dates</p>
+                    <p>hyty papiopiopa huaty py hoty papio.<br/>.<br/>19 August 1991</p>
+                    <p class="word">hyty-year papiopiopa-1991 huaty-month py-8 hoty-day papio-19</p>
+                    <p style="opacity:0.6">The number comes after the year, month and day, because if it came before, papiopiopa hyty would mean (1991 years), a period of time. A number placed after indicates a point in time.</p>
+                </li>
+
+                <li>
+                    <p>Expressing age</p>
+                    <p>se nin pe hyty non.<br/>.<br/>I am two years old.</p>
+                    <p class="word">se-I nin-copula before an adjective pe-2 hyty-year non-descriptive</p>
+                </li>
+
+                <li>
+                    <p>Expressing clock time</p>
+                    <p>muvin nin pas tisty non.<br/>.<br/>It is three o'clock now.</p>
+                    <p class="word">muvin-now nin-copula before an adjective pas-3 tisty-hour non-descriptive</p>
+                    <p style="opacity:0.6">Age and clock time are both properties describing a person or a time, so the property copula is used rather than the entity copula.</p>
+                </li>
+
+                <li>
+                    <p>Fractions, large numbers and decimals</p>
+                    <p>pajape(non) vas listyjon pataspinnapas toku.<br/>().<br/>Half of the people chose 1500 yuan.</p>
+                    <p class="word">A-ja-B A/B vas-person listyjon-choose (perfective of choose) tas-decimal na-in numerals used for scientific notation na-A *10^A</p>
+                </li>
+
+                <li>
+                    <p>Double negation</p>
+                    <p>sa ne nin nekiskannon.<br/>.<br/>You are not unintelligent.</p>
+                    <p class="word">Double negation expresses affirmation.</p>
+                </li>
+
+                <li>
+                    <p>Not only ... but also ...</p>
+                    <p>se ne jen lis, las honnonnio.<br/>,.<br/>I not only think, but also write.</p>
+                    <p class="word">ne jen..., ...hononnio not only ... but also ...</p>
+                </li>
+
+                <li>
+                    <p>Indefinite numbers</p>
+                    <p>ja sos vin, lyvy tanvos lo luanon panapas mekiovy.<br/>,.,<br/>At that time, every city had thousands of laws.</p>
+                    <p class="word">ja-at sos-there vin-time lyvy-any tanvos-city lo-have luanon panapas-thousands mekiovy-law</p>
+                    <p class="word">Indefiniteness is expressed with luanon (some).</p>
+                </li>
+
+            </ol>
+            </div>
+        </div>
+    </body>
+    <script>
+        var repage = document.createElement("button");
+        repage.id = "repage";
+        document.body.appendChild(repage);
+        repage.textContent = "Back to home";
+        
+        var blackdiv = document.createElement("div");
+        blackdiv.id = "blackdiv";
+        document.body.appendChild(blackdiv);
+        
+        var whitediv = document.createElement("div");
+        whitediv.id = "whitediv";
+        document.body.appendChild(whitediv);
+        
+        repage.onclick=()=>{
+            whitediv.style.animation = "white 0.5s ease-out forwards";
+            setTimeout(()=>{window.location.href="./main.html"},500);
+        }
+        
+        blackdiv.style.animation = "blackin 0.5s ease-in forwards";
+
+        //I'm starting to regret this; I should have split the html, js and css
+        var nowdiv = "content";
+        var textdiv = document.getElementById("textdiv");
+        function rediv(){
+            textdiv.scrollTop = 0;
+            textdiv.querySelectorAll("*").forEach((div) => {
+                div.style.display = "none";
+            })
+            var h1 = document.getElementById("title");
+            h1.style.display = "";
+            var showdiv = document.getElementById(nowdiv);
+            showdiv.style.display = "";
+            showdiv.querySelectorAll("*").forEach((div) => {
+                div.style.display = "";
+            })
+        }
+        var structure = ["content","grammarbase","phonology","character","word","pronoun","copula","logic","num","ti","sentence","clause","question","tense","cond","discourse","syntax"];
+
+        var lastdiv = document.createElement("button");
+        lastdiv.id = "lastdiv";
+        lastdiv.textContent = "Previous page";
+        document.body.appendChild(lastdiv);
+        var nextdiv = document.createElement("button");
+        nextdiv.id = "nextdiv";
+        nextdiv.textContent = "Next page";
+        document.body.appendChild(nextdiv);
+        var contentdiv = document.createElement("button");
+        contentdiv.id = "contentdiv";
+        contentdiv.textContent = "Contents";
+        document.body.appendChild(contentdiv);
+
+        lastdiv.onclick=()=>{
+            if(structure[(structure.indexOf(nowdiv)-1)]){
+                nowdiv = structure[(structure.indexOf(nowdiv)-1)];  
+                rediv();
+            }
+            
+        }
+        nextdiv.onclick=()=>{
+            if(structure[(structure.indexOf(nowdiv)+1)]){
+                nowdiv = structure[(structure.indexOf(nowdiv)+1)];
+                rediv();
+            }
+            
+        }
+        contentdiv.onclick=()=>{
+            nowdiv = "content";
+            rediv();
+        }
+
+        rediv();
+    </script>
+</html>

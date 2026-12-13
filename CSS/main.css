@@ -277,3 +277,12 @@ nav{
 button:active{
     opacity:0.5 !important;
 }
+
+#en{
+    color:white;
+    position:fixed;
+    right:2%;
+    top:2%;
+    font-size:calc(0.4*var(--tenvys));
+    z-index:2;
+}

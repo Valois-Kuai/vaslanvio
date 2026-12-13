@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>You Are Wearing an Eternal Hat</title>
+        <meta charset="utf-8">
+        <link rel="icon" href="../favicon.ico" sizes="any"/>
+        <link rel="stylesheet" type="text/css" href="../CSS/font.css"/>
+        <style>
+             :root{
+                --tenvys: clamp(24px,8vw,8vh);
+            }
+            html,body{
+                margin:0;
+                font-family:"vaslanvio";
+                font-size:calc(0.4*var(--tenvys));
+            }
+
+            #rediv{
+                position:fixed;
+                left:2%;
+                top:2%;
+                z-index:2;
+            }
+            #repage{
+                background:#1E6FD9;
+                font-size:calc(0.6*var(--tenvys));
+                border:2px solid #1E6FD9;
+                box-shadow:inset 0 0 0 1px white;
+                color:white;
+            }
+
+            #relast{
+                background:#7BC48A;
+                font-size:calc(0.6*var(--tenvys));
+                border:2px solid #7BC48A;
+                box-shadow:inset 0 0 0 1px white;
+                color:white;
+                left:30%;
+                top:2%;
+            }
+            #translatestatebutton{
+                position:fixed;
+                z-index:2;
+                right:2%;
+                top:2%;
+                background:white;
+                font-size:calc(0.6*var(--tenvys));
+                border: 2px solid #111
+            }
+
+            button:active{
+                opacity:0.5 !important;
+            }
+
+            #titlediv{
+                position:relative;
+                background:#FAF9F6;
+                width:100%;
+                height:calc(3*var(--tenvys));
+            }
+
+            #thetitle{
+                position:absolute;
+                bottom:0;
+                text-align:center;
+                font-size:calc(0.6*var(--tenvys));
+                width:100%;
+            }
+            #textdiv{
+                position:absolute;
+                left:2%;
+                right:2%;
+            }
+
+            summary{
+                white-space:pre-line;
+                list-style:none;
+            }
+            summary::-webkit-details-marker{ /*What is this? (annoyed)*/
+                display:none;
+            }
+
+            details{
+                border: 2px solid #D9C9A3;
+                background: #FFFFFF;
+                padding-left: 16px;
+                padding-right: 16px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+
+            .word{
+                opacity:0.6;
+                font-size:calc(0.25*var(--tenvys));
+            }
+        </style>
+    </head>
+    <body>
+        
+    </body>
+    <script>
+        var title = "You Are Wearing an Eternal Hat (video script)";
+        var main = {
+            0:{
+                l:"sa jamy pa teme.",
+                v:".",
+                c:"You are wearing a hat.",
+                w:"sa-you jamy-wearing pa-1 teme-hat"
+            },
+            1:{
+                l:"sa lan sa ne jamy pa teme.",
+                v:".",
+                c:"You say you are not wearing a hat?",
+                w:"sa-you lan-speak sa-you ne-not jamy-wearing pa-1 teme-hat"
+            },
+            2:{
+                l:"nus jami so kosvion tyvin, sa lojon pa netisvinnon teme mivin.",
+                v:",.",
+                c:"Then when this video ends, you will receive an eternal hat.",
+                w:"nus-continuation jami-(time) after so-this kosvion-animation tyvin-end sa-you lojon-get pa-1 netisvinnon-unlimited teme-hat mivin-future"
+            },
+            3:{
+                l:"nen vyspa, san lu pa vas sio jamy pa teme.",
+                v:",.",
+                c:"But first, let's see how a person puts on a hat.",
+                w:"nen-but vyspa-first san-we lu-see pa-1 vas-person sio-how jamy-wearing pa-1 teme-hat"
+            },
+            4:{
+                l:"jale vevio.",
+                v:".",
+                c:"With a program.",
+                w:"jale-through vevio-program"
+            },
+            5:{
+                l:"jos san le kankin nu liove nan “temepa”, so vas jamy [vesu]teme.",
+                v:"'',[].",
+                c:"If we press the button named “hat one”, this person will put on a fez.",
+                w:"jos-if san-we le-use kankin-button nu-clause marker liove-name nan-is (takes a noun) “temepa”-“hat one” so-this vas-person jamy-wearing [vesu]teme-fez"
+            },
+            6:{
+                l:"jos san le kankin nu liove nan “temepe”, so vas jamy tavateme.",
+                v:"'',.",
+                c:"If we press the button named “hat two”, this person will put on a pith helmet.",
+                w:"jos-if san-we le-use kankin-button nu-clause marker liove-name nan-is (takes a noun) “temepe”-“hat two” so-this vas-person jamy-wearing tavateme-pith helmet"
+            },
+            7:{
+                l:"konkuavy nan, se jinje [vesu]teme, nas se listy temepa.",
+                v:",[],.",
+                c:"In fact, I prefer the fez, so I choose “hat one”.",
+                w:"konkuavy-truth nan-is (takes a noun) se-I jinje-prefer [vesu]teme-fez nas-so se-I listy-decide temepa-“hat one”"
+            },
+            8:{
+                l:"nen jos san lislion so vas ne jamy lyvy teme, san konken las sus sen.",
+                v:",.",
+                c:"But if we want this person to wear no hat at all, what should we write?",
+                w:"nen-but jos-if san-we lislion-want so-this vas-person ne-not jamy-wearing lyvy-all teme-hat san-we konken-should las-write sus-what sen-question particle"
+            },
+            9:{
+                l:"kinlunua so kosvy sen.",
+                v:".",
+                c:"Delete this hat variable?",
+                w:"kinlunua-delete so-this kosvy-variable sen-question particle"
+            },
+            10:{
+                l:"ne, nos jos san kinlunua so kosvy, tuavy “juslentemenokus” juslen pa nelionon kosvy mivin.",
+                v:",,''.",
+                c:"No, because if we delete this variable, the “check hat state” function will check a variable that does not exist.",
+                w:"ne-not nos-because jos-if san-we kinlunua-delete so-this kosvy-variable tuavy-function “juslentemenokus”-test check juslen-experiment pa-1 nelionon-nonexistent kosvy-variable mivin-future"
+            },
+            11:{
+                l:"so len kys.",
+                v:".",
+                c:"This will produce an error.",
+                w:"so-this len-do kys-wrong"
+            },
+            12:{
+                l:"(//so kys ja [javasukuletu] nan “jajonkys”)",
+                v:"(//[]'",
+                c:"(//this error is called a “reference error” in JavaScript)",
+                w:"//so-comment kys-wrong ja-in [javasukuletu]-JavaScript nan-is (takes a noun) “jajonkys”-reference error"
+            },
+            13:{
+                l:"konkuavy nan, se lo pa maslisnon vio.",
+                v:",.",
+                c:"In fact, I have a better way.",
+                w:"konkuavy-truth nan-is (takes a noun) se-I lo-have pa-1 maslisnon-simple/easy vio-tool"
+            },
+            14:{
+                l:"san tusnua pa kankin.",
+                v:".",
+                c:"We add a button.",
+                w:"san-we tusnua-copy pa-1 kankin-button"
+            },
+            15:{
+                l:"le so kankin, teme no kosvy nuajon pa lysnon vys.",
+                v:",.",
+                c:"Press this button, and the hat variable becomes another value.",
+                w:"le-use so-this kankin-button teme-hat no-of kosvy-variable nuajon-become pa-1 lysnon-other vys-number"
+            },
+            16:{
+                l:"[hua], san tyjon jo so vas ne jamy lyvy teme.",
+                v:"[],.",
+                c:"Wow, we succeeded in making this person wear no hat at all.",
+                w:"[hua]-wow (interjection) san-we tyjon-succeed jo-make so-this vas-person ne-not jamy-wearing lyvy-all teme-hat"
+            },
+            17:{
+                l:"so vas ne jamy teme, nen si ne lo teme sen.",
+                v:",.",
+                c:"This person is not wearing a hat — but does he have no hat?",
+                w:"so-this vas-person ne-not jamy-wearing teme-hat nen-but si-third person singular ne-not lo-have teme-hat sen-question particle"
+            },
+            18:{
+                l:"kennio si lo.",
+                v:".",
+                c:"Obviously not.",
+                w:"kennio-certainly si-third person singular lo-have"
+            },
+            19:{
+                l:"si lo teme no kosvy, nus so kosvy lo pa lionvys.",
+                v:",.",
+                c:"He has a hat variable, and this variable has a value.",
+                w:"si-third person singular lo-have teme-hat no-of kosvy-variable nus-continuation so-this kosvy-variable lo-have pa-1 lionvys-value"
+            },
+            20:{
+                l:"nas, san jusjon.",
+                v:",.",
+                c:"So, we now know.",
+                w:"nas-so san-we jusjon-know"
+            },
+            21:{
+                l:"ne jamy teme nan pa kus nu jamy teme.",
+                v:".",
+                c:"Not wearing a hat is just one state of wearing a hat.",
+                w:"ne-not jamy-wearing teme-hat nan-is (takes a noun) pa-1 kus-state nu-clause marker jamy-wearing teme-hat"
+            },
+            22:{
+                l:"tokunonnio, so mashionnua [heteke] no “mualiojus”.",
+                v:",[]''.",
+                c:"This corresponds exactly to Heidegger's “phenomenology”.",
+                w:"tokunonnio-randomly so-this mashionnua-reflection [heteke]-Heidegger no-of “mualiojus”-phenomenology"
+            },
+            23:{
+                l:"“neja” nan pa kus nu “lio”",
+                v:"''''",
+                c:"Absence is a state of existence.",
+                w:"“neja”-absence nan-is (takes a noun) pa-1 kus-state nu-clause marker “lio”-existence"
+            },
+            24:{
+                l:"vyjon ne jamy teme nan pa kus nu jamy teme.",
+                v:".",
+                c:"Since not wearing a hat is one state of wearing a hat,",
+                w:"vyjon-since ne-not jamy-wearing teme-hat nan-is (takes a noun) pa-1 kus-state nu-clause marker jamy-wearing teme-hat"
+            },
+            25:{
+                l:"nus kannon na kinnon sen.",
+                v:".",
+                c:"Then what about life and death?",
+                w:"nus-continuation kannon-alive na-and kinnon-dead sen-question particle"
+            },
+            26:{
+                l:"tusvinnio, san kenlis kinnonnua jen ne lio lyvy.",
+                v:",.",
+                c:"We always think that death is only nothingness.",
+                w:"tusvinnio-always san-we kenlis-think kinnonnua-death jen-only ne-not lio-exist lyvy-all"
+            },
+            27:{
+                l:"javin san kivolen, lis sus nan kinnonnua, panuspanio, kinnonnua no nejusjon jo san vokio.",
+                v:",,,.",
+                c:"When we lie in bed and think about what death is, we fear the unknown of death again and again.",
+                w:"javin-when san-we kivolen-lie down lis-think sus-what nan-is (takes a noun) kinnonnua-death panuspanio-again and again kinnonnua-death no-of nejusjon-unknown jo-make san-we vokio-fear"
+            },
+            28:{
+                l:"konkuanio, san lisjon, jami kinnonnua, san no vonvy luanua, nio motentisnon kinlos, ne lio vo, ne lio vin.",
+                v:",,,,,,.",
+                c:"Perhaps we think that after death our consciousness is severed, like deep sleep, with no feeling and no concept of time.",
+                w:"konkuanio-perhaps san-we lisjon-think of jami-(time) after kinnonnua-death san-we no-of vonvy-consciousness luanua-separate nio-like... motentisnon-deep kinlos-sleep ne-not lio-exist vo-emotion ne-not lio-exist vin-time"
+            },
+            29:{
+                l:"ni, losju lysnon hashe, hastion joja san no kanve na pa haslostan ja pa honvysvio, kanve nin jintaten, losju kasvos, nu lio netisvinnon ha na kasvo.",
+                v:",,,,,.",
+                c:"Or we go to another world, where God places our heart and a feather on the two pans of a scale; the heart is heavier than the feather, so we go to hell, where there is eternal fire and suffering.",
+                w:"ni-or losju-go lysnon-other hashe-world hastion-god joja-place san-we no-of kanve-heart na-and pa-1 haslostan-feather ja-at pa-1 honvysvio-scale kanve-heart nin-is (takes an adjective) jintaten-heavier losju-go kasvos-hell nu-clause marker lio-exist netisvinnon-unlimited ha-fire na-and kasvo-suffering"
+            },
+            30:{
+                l:"san kio kinnonnua.",
+                v:".",
+                c:"We fear death.",
+                w:"san-we kio-fear (noun) kinnonnua-death"
+            },
+            31:{
+                l:"so nan vavi no malo.",
+                v:".",
+                c:"This is the instinct of life.",
+                w:"so-this nan-is (takes a noun) vavi-life no-of malo-instinct"
+            },
+            32:{
+                l:"nus san sio lumen kinnonnua sen.",
+                v:".",
+                c:"So how do we face death?",
+                w:"nus-continuation san-we sio-how lumen-face kinnonnua-death sen-question particle"
+            },
+            33:{
+                l:"san jusjon kinnon na kannon nan honon jajen.",
+                v:".",
+                c:"We only need to know that life and death are the same.",
+                w:"san-we jusjon-know kinnon-dead na-and kannon-alive nan-is (takes a noun) honon-same jajen-as long as"
+            },
+            34:{
+                l:"kinnonnua ne nan vavi no tyvin.",
+                v:".",
+                c:"Death is not the end of life,",
+                w:"kinnonnua-death ne-not nan-is (takes a noun) vavi-life no-of tyvin-end"
+            },
+            35:{
+                l:"so nan pa kus nu vavi.",
+                v:".",
+                c:"it is only one state of life.",
+                w:"so-this nan-is (takes a noun) pa-1 kus-state nu-clause marker vavi-life"
+            },
+            36:{
+                l:"san losju kivos jakua, san ne masliojon, hashely tuakus san no vioven, nio san no kus nu teme.",
+                v:",,,.",
+                c:"Even if we go to the land of plenty, we will not disappear; the universe keeps our data, just like the state data of our hat.",
+                w:"san-we losju-go kivos-heaven jakua-although san-we ne-not masliojon-disappear hashely-universe tuakus-keep san-we no-of vioven-data nio-like... san-we no-of kus-state nu-clause marker teme-hat"
+            },
+            37:{
+                l:"lyvy mykusju nu kinnon vas, nan tonlen lution si no vioven, vinjon ne lio lyvy vas nu mykusjon si.",
+                v:",,.",
+                c:"All memories of a dead person are attempts to access their data, until no one remembers them anymore.",
+                w:"lyvy-all mykusju-memory nu-clause marker kinnon-dead vas-person nan-is (takes a noun) tonlen-try lution-access si-third person singular no-of vioven-data vinjon-until (time) ne-not lio-exist lyvy-all vas-person nu-clause marker mykusjon-remember si-third person singular"
+            },
+            38:{
+                l:"nen, javin san lumen pa ven, pa hevynon tin ja [mesopetamija], ni pa venvos ja hivoshitua, san jusjon, su, mavin pa vas jamy teme melen.",
+                v:",,[],,,,.",
+                c:"But when we face a message, a clay tablet from Mesopotamia, or a piece of paper in a drift bottle, we know that here, once stood a person wearing a hat.",
+                w:"nen-but javin-when san-we lumen-face pa-1 ven-text pa-1 hevynon-earthen tin-wall/tablet ja-at [mesopetamija]-Mesopotamia ni-or pa-1 venvos-blank paper ja-at hivoshitua-drift bottle san-we jusjon-know su-here mavin-past pa-1 vas-person jamy-wearing teme-hat melen-progress"
+            }
+        };
+
+        var rediv = document.createElement("div");
+        rediv.id = "rediv";
+        document.body.appendChild(rediv);
+
+        var repage = document.createElement("button");
+        repage.id = "repage";
+        rediv.appendChild(repage);
+        repage.textContent = "Back to home";
+        repage.onclick = ()=>{
+            window.location.href="../main.html";
+        }
+
+        var relast = document.createElement("button");
+        relast.id = "relast";
+        rediv.appendChild(relast);
+        relast.textContent = "Back to previous page";
+        relast.onclick = ()=>{
+            window.location.href="./main.html";
+        }
+
+        var translate = 1;
+
+        var titlediv = document.createElement("div");
+        titlediv.id = "titlediv";
+        document.body.appendChild(titlediv);
+
+        var thetitle = document.createElement("p")
+        thetitle.id = "thetitle";
+        thetitle.textContent = title;
+        titlediv.appendChild(thetitle);
+
+        var textdiv = document.createElement("div");
+        textdiv.id = "textdiv";
+        document.body.appendChild(textdiv);
+        
+
+        var translatestatebutton = document.createElement("button");
+        translatestatebutton.id = "translatestatebutton";
+        translatestatebutton.textContent = "Turn translation off";
+        function restate(){
+            if(translate == 1){
+                translate = 0;
+                rebuild();
+                translatestatebutton.textContent = "Turn translation on";
+            }
+            else{
+                translate = 1;
+                rebuild();
+                translatestatebutton.textContent = "Turn translation off";
+            }
+            
+        }
+        translatestatebutton.onclick = ()=>{
+            restate();
+        }
+        document.body.appendChild(translatestatebutton);
+
+        function rebuild(){
+            textdiv.textContent = "";
+            if(translate == 1){
+                for(let i in main){
+                    var a = document.createElement("details");
+                    textdiv.appendChild(a);
+                    var b = document.createElement("summary");
+                    b.innerHTML = `${main[i].l}\n<span style="overflow-wrap: break-word ;word-break:break-all">${main[i].v}</span>\n${main[i].c}`;
+                    a.appendChild(b);
+                    var c = document.createElement("p");
+                    c.className = "word";
+                    c.textContent = main[i].w;
+                    a.appendChild(c);
+                }
+            }
+            if(translate == 0){
+                for(let i in main){
+                    var a = document.createElement("details");
+                    textdiv.appendChild(a);
+                    var b = document.createElement("summary");
+                    b.innerHTML = `${main[i].l}\n<span style="font-size:calc(0.8*var(--tenvys));overflow-wrap: break-word ;word-break:break-all">${main[i].v}</span>`;
+                    a.appendChild(b);
+                    var c = document.createElement("p");
+                    c.className = "word";
+                    c.textContent = main[i].w;
+                    a.appendChild(c);
+                }
+            }
+            
+        }
+
+        rebuild();
+    </script>
+</html>

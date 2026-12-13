@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Vaslanvio - Tutorials</title>
+        <meta charset="utf-8"/>
+        <link rel="icon" href="./favicon.ico" sizes="any"/>
+        <link rel="stylesheet" type="text/css" href="./CSS/font.css"/>
+        <link rel="stylesheet" type="text/css" href="./CSS/cor.css"/>
+    </head>
+    <body>
+        <div id="topbase"></div>
+        <div id="top">
+        <span id="toptext0">Enter the course progress code:</span><input type="text" maxlength="2" id="toptext"/>
+        <p id="toptext1">The current course progress code is:</p>
+        <p id="toptext2">If your progress was not saved or has been lost, enter the progress code to restore it.</p>
+        <input type="button" value="&#xe04c;" id="button0"/>
+        </div>
+        <input type="button" value="Back to home" id="button1"/>
+
+        <div id="course">
+            <input type="button" value="Hello, human!" id="course0"/>
+            <input type="button" value="I am a potato" id="course1"/>
+            <input type="button" value="Coffee or tea" id="course2"/>
+            <input type="button" value="What color is a mouse?" id="course3"/>
+            <input type="button" value="Past, present, future" id="course4"/>
+
+            <div id="line">
+                <svg id="line0"></svg>
+                <svg id="line1"></svg>
+                <svg id="line2"></svg>
+                <svg id="line3"></svg>
+            </div>
+        </div>
+
+        
+
+
+        <div id="whitemask0"></div>
+        <div id="whitemask1"></div>
+    </body>
+    <script src="./JS/cor.js"></script>
+</html>
+
+<!--If you want to add a new lesson, you need to add a course button, a line, and the CSS for the course button; you also need to change the CSS height of the line so that the SVG can be drawn-->

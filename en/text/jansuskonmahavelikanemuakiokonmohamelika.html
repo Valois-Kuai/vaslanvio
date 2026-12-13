@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Why West Africa Did Not Colonize South America</title>
+        <meta charset="utf-8">
+        <link rel="icon" href="../favicon.ico" sizes="any"/>
+        <link rel="stylesheet" type="text/css" href="../CSS/font.css"/>
+        <style>
+             :root{
+                --tenvys: clamp(24px,8vw,8vh);
+            }
+            html,body{
+                margin:0;
+                font-family:"vaslanvio";
+                font-size:calc(0.4*var(--tenvys));
+            }
+
+            #rediv{
+                position:fixed;
+                left:2%;
+                top:2%;
+                z-index:2;
+            }
+            #repage{
+                background:#1E6FD9;
+                font-size:calc(0.6*var(--tenvys));
+                border:2px solid #1E6FD9;
+                box-shadow:inset 0 0 0 1px white;
+                color:white;
+            }
+
+            #relast{
+                background:#7BC48A;
+                font-size:calc(0.6*var(--tenvys));
+                border:2px solid #7BC48A;
+                box-shadow:inset 0 0 0 1px white;
+                color:white;
+                left:30%;
+                top:2%;
+            }
+            #translatestatebutton{
+                position:fixed;
+                z-index:2;
+                right:2%;
+                top:2%;
+                background:white;
+                font-size:calc(0.6*var(--tenvys));
+                border: 2px solid #111
+            }
+
+            button:active{
+                opacity:0.5 !important;
+            }
+
+            #titlediv{
+                position:relative;
+                background:#FAF9F6;
+                width:100%;
+                height:calc(3*var(--tenvys));
+            }
+
+            #thetitle{
+                position:absolute;
+                bottom:0;
+                text-align:center;
+                font-size:calc(0.6*var(--tenvys));
+                width:100%;
+            }
+            #textdiv{
+                position:absolute;
+                left:2%;
+                right:2%;
+            }
+
+            summary{
+                white-space:pre-line;
+                list-style:none;
+            }
+            summary::-webkit-details-marker{ /*What is this? (annoyed)*/
+                display:none;
+            }
+
+            details{
+                border: 2px solid #D9C9A3;
+                background: #FFFFFF;
+                padding-left: 16px;
+                padding-right: 16px;
+                padding-top: 8px;
+                padding-bottom: 8px;
+            }
+
+            .word{
+                opacity:0.6;
+                font-size:calc(0.25*var(--tenvys));
+            }
+        </style>
+    </head>
+    <body>
+        
+    </body>
+    <script>
+        var title = "Why West Africa Did Not Colonize South America";
+        var main = {
+            0:{
+                l:"ja vosvenvio,tisvys jakus konma [havelika] tunua konmo [hamelika], nin tusnio jinton jakus konma [julopa].",
+                v:",[][],[].",
+                c:"On the map, West Africa is much closer to South America than Western Europe is.",
+                w:"ja-at vosvenvio-map tisvys-length/distance jakus-from konma-west [havelika]-Africa tunua-near konmo-south [hamelika]-Americas/USA nin-is (takes an adjective) tusnio-very jinton-shorter jakus-from konma-west [julopa]-Europe"
+            },
+            1:{
+                l:"nen ja vinven, konmo [hamelika], jas [julopa] muakio, ne [havelika].",
+                v:",[],[],[].",
+                c:"But historically, South America was colonized by Europe, not by Africa.",
+                w:"nen-but ja-in vinven-history konmo-south [hamelika]-Americas/USA jas-passive [julopa]-Europe muakio-colonize ne-not [havelika]-Africa"
+            },
+            2:{
+                l:"jansus.",
+                v:".",
+                c:"Why?",
+                w:"jansus-why"
+            },
+            3:{
+                l:"nos hivoshin sen.",
+                v:".",
+                c:"Because of ocean currents?",
+                w:"nos-because hivoshin-ocean current sen-question particle"
+            },
+            4:{
+                l:"ne, nis [julopa] lio konmemi lostishu javin losju, na konma lostishu javin tulos,",
+                v:",[],,",
+                c:"No — even though Europe has the northeast trade winds on the outward voyage and the prevailing westerlies on the return voyage,",
+                w:"ne-not nis-although [julopa]-Europe lio-exist konmemi-northeast lostishu-trade wind javin-when losju-go na-and konma-west lostishu-trade wind javin-when tulos-come"
+            },
+            5:{
+                l:"manio, [havelika] lo kuavin muakio [hamelika], jale mashu tuahilos vio.",
+                v:",[][],.",
+                c:"Africa still had the chance to colonize the Americas by sailing against the wind.",
+                w:"manio-still [havelika]-Africa lo-have kuavin-chance muakio-colonize [hamelika]-Americas/USA jale-through mashu-against the wind tuahilos-sailing vio-tool"
+            },
+            6:{
+                l:"nas, hivoshin senvy, jas konkua kinlunua.",
+                v:",,.",
+                c:"So the ocean-current problem could be solved.",
+                w:"nas-so hivoshin-ocean current senvy-problem jas-passive konkua-possible (objective) kinlunua-delete"
+            },
+            7:{
+                l:"konkuanon senvy, nan sy kenkon jo toku mylosnua muakio lenvy, nu no maslon nin tusvinnon.",
+                v:",,.",
+                c:"The real problem is who is willing to put money into a colonial enterprise with very slow returns.",
+                w:"konkuanon-really senvy-problem nan-is (takes a noun) sy-who kenkon-willing jo-make toku-money mylosnua-invest muakio-colonize lenvy-work nu-clause marker no-of maslon-return nin-is (takes an adjective) tusvinnon-slow"
+            },
+            8:{
+                l:"[hosuma] tavos, luanua tokulen tinvio jakus [julopa] tunua [sonko].",
+                v:"[],[][].",
+                c:"The Ottoman Empire cut the trade routes from Europe to China.",
+                w:"[hosuma]-Ottoman tavos-empire luanua-separate tokulen-trade tinvio-road jakus-from [julopa]-Europe tunua-near [sonko]-China"
+            },
+            9:{
+                l:"kennio [julopa] lion jo toku mylosnua muakio.",
+                v:"[].",
+                c:"Europe inevitably needed to put money into colonization.",
+                w:"kennio-certainly [julopa]-Europe lion-need jo-make toku-money mylosnua-invest muakio-colonize"
+            },
+            10:{
+                l:"masnus [havelika], lo hytiovy na kehivos no nenuanon tokulen tinvio.",
+                v:"[],.",
+                c:"Africa, by contrast, had stable trade routes for gold and salt.",
+                w:"masnus-instead [havelika]-Africa lo-have hytiovy-gold na-and kehivos-salt no-of nenuanon-unchanging tokulen-trade tinvio-road"
+            },
+            11:{
+                l:"nas lynon mepa ja [havelika], ne lo losvon muakio.",
+                v:"[],.",
+                c:"So the rulers of Africa had no motive to colonize.",
+                w:"nas-so lynon-all mepa-king ja-in [havelika]-Africa ne-not lo-have losvon-motive muakio-colonize"
+            },
+            12:{
+                l:"kennio, losvon jas, ne jen lion.",
+                v:",,.",
+                c:"Of course, motive is not the only necessity.",
+                w:"kennio-certainly losvon-motive jas-passive ne-not jen-only lion-need"
+            },
+            13:{
+                l:"niovy nan [totole], ",
+                v:"[],",
+                c:"For example, Tidore,",
+                w:"niovy-example nan-is (takes a noun) [totole]-Tidore"
+            },
+            14:{
+                l:"jos [totole] muata, nus konkua jenpaloju tusketas no tokulenvos.",
+                v:"[],.",
+                c:"if Tidore expanded, it could monopolize the spice market.",
+                w:"jos-if [totole]-Tidore muata-expand (noun or verb) nus-continuation konkua-possible (objective) jenpaloju-monopolize tusketas-spice no-of tokulenvos-market"
+            },
+            15:{
+                l:"jansus si ne muakio.",
+                v:".",
+                c:"Why didn't it go colonize?",
+                w:"jansus-why si-third person singular ne-not muakio-colonize"
+            },
+            16:{
+                l:"nos, [totole] ne lo lenkua.",
+                v:",[].",
+                c:"Because Tidore lacked the capacity.",
+                w:"nos-because [totole]-Tidore ne-not lo-have lenkua-capacity"
+            },
+            17:{
+                l:"si no hihe nin tusnio tasnon, na kennio honioloju na [telunate].",
+                v:",[].",
+                c:"Its island was too small, and it also had to compete with Ternate.",
+                w:"si-third person singular no-of hihe-island nin-is (takes an adjective) tusnio-very tasnon-small na-and kennio-certainly honioloju-compete na-and [telunate]-Ternate"
+            },
+            18:{
+                l:"so jo muata nin konkysnionon.",
+                v:".",
+                c:"This made expansion impossible.",
+                w:"so-this jo-make muata-expand (noun or verb) nin-is (takes an adjective) konkysnionon-impossible"
+            },
+            19:{
+                l:"nusly,",
+                v:",",
+                c:"In summary,",
+                w:"nusly-in short"
+            },
+            20:{
+                l:"losvon na lenkua, jas muakio lion.",
+                v:",.",
+                c:"Colonization requires both motive and capacity.",
+                w:"losvon-motive na-and lenkua-suitable jas-passive muakio-colonize lion-need"
+            },
+            21:{
+                l:"nosvy nu konma [havelika] ne muakio konmo [hamelika],",
+                v:"[][],",
+                c:"The reason West Africa did not colonize South America",
+                w:"nosvy-reason nu-clause marker konma-west [havelika]-Africa ne-not muakio-colonize konmo-south [hamelika]-Americas/USA"
+            },
+            22:{
+                l:"ne nan tisvys, nan losvon.",
+                v:",.",
+                c:"was not distance, but motive.",
+                w:"ne-not nan-is (takes a noun) tisvys-length/distance nan-is (takes a noun) losvon-motive"
+            }
+        };
+
+        var rediv = document.createElement("div");
+        rediv.id = "rediv";
+        document.body.appendChild(rediv);
+
+        var repage = document.createElement("button");
+        repage.id = "repage";
+        rediv.appendChild(repage);
+        repage.textContent = "Back to home";
+        repage.onclick = ()=>{
+            window.location.href="../main.html";
+        }
+
+        var relast = document.createElement("button");
+        relast.id = "relast";
+        rediv.appendChild(relast);
+        relast.textContent = "Back to previous page";
+        relast.onclick = ()=>{
+            window.location.href="./main.html";
+        }
+
+        var translate = 1;
+
+        var titlediv = document.createElement("div");
+        titlediv.id = "titlediv";
+        document.body.appendChild(titlediv);
+
+        var thetitle = document.createElement("p")
+        thetitle.id = "thetitle";
+        thetitle.textContent = title;
+        titlediv.appendChild(thetitle);
+
+        var textdiv = document.createElement("div");
+        textdiv.id = "textdiv";
+        document.body.appendChild(textdiv);
+        
+
+        var translatestatebutton = document.createElement("button");
+        translatestatebutton.id = "translatestatebutton";
+        translatestatebutton.textContent = "Turn translation off";
+        function restate(){
+            if(translate == 1){
+                translate = 0;
+                rebuild();
+                translatestatebutton.textContent = "Turn translation on";
+            }
+            else{
+                translate = 1;
+                rebuild();
+                translatestatebutton.textContent = "Turn translation off";
+            }
+            
+        }
+        translatestatebutton.onclick = ()=>{
+            restate();
+        }
+        document.body.appendChild(translatestatebutton);
+
+        function rebuild(){
+            textdiv.textContent = "";
+            if(translate == 1){
+                for(let i in main){
+                    var a = document.createElement("details");
+                    textdiv.appendChild(a);
+                    var b = document.createElement("summary");
+                    b.innerHTML = `${main[i].l}\n<span style="overflow-wrap: break-word ;word-break:break-all">${main[i].v}</span>\n${main[i].c}`;
+                    a.appendChild(b);
+                    var c = document.createElement("p");
+                    c.className = "word";
+                    c.textContent = main[i].w;
+                    a.appendChild(c);
+                }
+            }
+            if(translate == 0){
+                for(let i in main){
+                    var a = document.createElement("details");
+                    textdiv.appendChild(a);
+                    var b = document.createElement("summary");
+                    b.innerHTML = `${main[i].l}\n<span style="font-size:calc(0.8*var(--tenvys));overflow-wrap: break-word ;word-break:break-all">${main[i].v}</span>`;
+                    a.appendChild(b);
+                    var c = document.createElement("p");
+                    c.className = "word";
+                    c.textContent = main[i].w;
+                    a.appendChild(c);
+                }
+            }
+            
+        }
+
+        rebuild();
+    </script>
+</html>
