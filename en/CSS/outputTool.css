@@ -12,7 +12,7 @@ body{
     font-family:"vaslanvio";
     letter-spacing:0.5px;
     color:rgba(0,0,0,1);
-    font-size:var(--tenvys);
+    font-size:calc(0.55*var(--tenvys));
     overflow-y:auto;
     ;
 }
@@ -22,15 +22,15 @@ body{
 }
 
 #t0{
-    height: calc(2*var(--tenvys));
+    height: calc(1.6*var(--tenvys));
     width: 90vw;
     margin-left:2vw;
-    font-size:calc(1.6*var(--tenvys));
+    font-size:calc(1.0*var(--tenvys));
     border:4px black solid;
 }
 
 #output{
-    font-size:calc(1*var(--tenvys));
+    font-size:calc(0.9*var(--tenvys));
     overflow-y:auto;
     width:100%;
     overflow-x:hidden;

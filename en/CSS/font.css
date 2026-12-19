@@ -1,6 +1,15 @@
 @font-face{
+    font-family:"vaslanviotitle";
+    src: url("../font/vaslanvio_muvinnon.woff2") format("truetype");
+    font-weight:normal;
+    font-style:normal;
+    unicode-range: U+E000-F8FF,U+005B,U+005D;
+    font-display:fallback;
+}
+
+@font-face{
     font-family:"vaslanvio";
-    src: url("../font/vaslanvio.ttf") format("truetype");
+    src: url("../font/vaslanvio.woff2") format("truetype");
     font-weight:normal;
     font-style:normal;
     unicode-range: U+E000-F8FF,U+005B,U+005D;

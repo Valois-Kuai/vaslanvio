@@ -35,7 +35,7 @@ var attention = document.createElement("div");
 attention.id = "attention";
 document.body.appendChild(attention);
 
-attention.innerHTML = "注意：目前词汇表为v1.24版本";
+attention.innerHTML = "注意：目前词汇表为v1.25版本";
 
 var latindiv = [];
 

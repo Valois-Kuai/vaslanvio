@@ -10,7 +10,7 @@ body{
     font-family:"vaslanvio";
     letter-spacing:0.5px;
     color:rgba(0,0,0,1);
-    font-size:var(--tenvys);
+    font-size:calc(0.75*var(--tenvys));
     overflow-y:auto;
     ;
 }
@@ -165,7 +165,7 @@ button:active{
 
 #result{
     opacity:0.6;
-    font-size: calc(0.6*var(--tenvys));
+    font-size: calc(0.5*var(--tenvys));
     position:fixed;
     left:2%;
     bottom:2%;

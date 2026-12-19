@@ -35,7 +35,7 @@ var attention = document.createElement("div");
 attention.id = "attention";
 document.body.appendChild(attention);
 
-attention.innerHTML = "Note: the vocabulary is currently version 1.23";
+attention.innerHTML = "Note: the vocabulary is currently version 1.25";
 
 var latindiv = [];
 
